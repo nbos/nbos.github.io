@@ -63,7 +63,7 @@
       <h1>Chunking with Types</h1>
       <article>
   <section class="header">
-    Posted on November 25, 2026
+    Posted on November 30, 2026
     
     by Nathaniel Bos
     
@@ -96,7 +96,7 @@ symbols</a> we refer to as
 <ul>
 <li><a href="#information-of-a-categorical-model" id="toc-information-of-a-categorical-model"><span class="toc-section-number">1.1</span> Information of a Categorical Model</a></li>
 <li><a href="#information-of-joint-introduction" id="toc-information-of-joint-introduction"><span class="toc-section-number">1.2</span> Information of Joint Introduction</a></li>
-<li><a href="#information-of-union-introduction" id="toc-information-of-union-introduction"><span class="toc-section-number">1.3</span> Information of Union Introduction</a>
+<li><a href="#unions-dont-improve-the-model" id="toc-unions-dont-improve-the-model"><span class="toc-section-number">1.3</span> Unions Don’t Improve the Model</a>
 <ul>
 <li><a href="#demonstration" id="toc-demonstration"><span class="toc-section-number">1.3.1</span> Demonstration</a></li>
 </ul></li>
@@ -105,7 +105,7 @@ symbols</a> we refer to as
 <li><a href="#overview" id="toc-overview"><span class="toc-section-number">2</span> Overview</a></li>
 <li><a href="#extending-the-categorical-model" id="toc-extending-the-categorical-model"><span class="toc-section-number">3</span> Extending the Categorical Model</a>
 <ul>
-<li><a href="#types" id="toc-types"><span class="toc-section-number">3.1</span> Types</a></li>
+<li><a href="#joint-types" id="toc-joint-types"><span class="toc-section-number">3.1</span> Joint Types</a></li>
 <li><a href="#resolution" id="toc-resolution"><span class="toc-section-number">3.2</span> Resolution</a></li>
 <li><a href="#difference-across-introductions" id="toc-difference-across-introductions"><span class="toc-section-number">3.3</span> Difference Across Introductions</a></li>
 <li><a href="#difference-across-mutations" id="toc-difference-across-mutations"><span class="toc-section-number">3.4</span> Difference Across Mutations</a></li>
@@ -174,7 +174,7 @@ symbol.</p>
 <p>Together, the sum of those differences is negative (i.e. reduce total
 information) if the joint count <span class="math inline">\(n_{01}\)</span> is sufficiently larger than
 what is expected by independence.</p>
-<h3 data-number="1.3" id="information-of-union-introduction"><span class="header-section-number">1.3</span> Information of Union Introduction</h3>
+<h3 data-number="1.3" id="unions-dont-improve-the-model"><span class="header-section-number">1.3</span> Unions Don’t Improve the Model</h3>
 <p>Mirroring the logic of joint introduction unto unions—like updating a
 categorical distribution by re-classifying symbols, then adding the
 appropriate codes to resolve the ambiguity inside those unions—always
@@ -312,14 +312,15 @@ I^*(m,{\bf n})
 <p>the <span class="math inline">\(\mathrm{Rules}\)</span> term is replaced with one defining the joint types
 (<span class="math inline">\(\mathrm{Types}\)</span>) and a new term that counts the information required
 to resolve each type back into joints is added (<span class="math inline">\(\mathrm{Resolution}\)</span>).</p>
-<h3 data-number="3.1" id="types"><span class="header-section-number">3.1</span> Types</h3>
+<h3 data-number="3.1" id="joint-types"><span class="header-section-number">3.1</span> Joint Types</h3>
 <p>For introducing individual joints in the previous logic (one left
-symbol, one right symbol), two indexes with information <span class="math inline">\(\log(m)\)</span> were
-sufficient to specify a construction rule, where <span class="math inline">\(m\)</span> is the number of
-symbols before the introduction.</p>
+symbol, one right symbol), two indexes, each with information <span class="math inline">\(\log(m)\)</span>,
+were sufficient to specify a construction rule, where <span class="math inline">\(m\)</span> is the number
+of symbols before the introduction.</p>
 <p>Cumulatively for a dictionary of <span class="math inline">\(m\)</span> total symbols, that came out to</p>
 <p><span class="math display">\[\begin{align} I^*_{\bf r}(m)
-&amp;= \log\left(\prod_{i=256}^{m-1} i^2\right)\\
+&amp;= \log\left(\prod_{i=256}^{m-1} i^2\right)\\[5pt]
+&amp;= \log\left(\left(\frac{(m-1)!}{255!}\right)^2\right)\\[5pt]
 &amp;= 2\log\left(\frac{(m-1)!}{255!}\right),
 \end{align}\]</span></p>
 <p>assuming we start with 256 atomic symbols (a stream of bytes).</p>

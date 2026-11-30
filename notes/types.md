@@ -1,7 +1,7 @@
 ---
 title: "Chunking with Types"
 author: Nathaniel Bos
-date: 2026-11-25
+date: 2026-11-30
 summary: (Draft)
 ---
 
@@ -109,7 +109,7 @@ Together, the sum of those differences is negative (i.e. reduce total
 information) if the joint count $n_{01}$ is sufficiently larger than
 what is expected by independence.
 
-### Information of Union Introduction
+### Unions Don't Improve the Model
 
 Mirroring the logic of joint introduction unto unions---like updating a
 categorical distribution by re-classifying symbols, then adding the
@@ -288,17 +288,18 @@ the $\mathrm{Rules}$ term is replaced with one defining the joint types
 ($\mathrm{Types}$) and a new term that counts the information required
 to resolve each type back into joints is added ($\mathrm{Resolution}$).
 
-### Types
+### Joint Types
 
 For introducing individual joints in the previous logic (one left
-symbol, one right symbol), two indexes with information $\log(m)$ were
-sufficient to specify a construction rule, where $m$ is the number of
-symbols before the introduction.
+symbol, one right symbol), two indexes, each with information $\log(m)$,
+were sufficient to specify a construction rule, where $m$ is the number
+of symbols before the introduction.
 
 Cumulatively for a dictionary of $m$ total symbols, that came out to
 
 $$\begin{align} I^*_{\bf r}(m)
-&= \log\left(\prod_{i=256}^{m-1} i^2\right)\\
+&= \log\left(\prod_{i=256}^{m-1} i^2\right)\\[5pt]
+&= \log\left(\left(\frac{(m-1)!}{255!}\right)^2\right)\\[5pt]
 &= 2\log\left(\frac{(m-1)!}{255!}\right),
 \end{align}$$
 

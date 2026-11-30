@@ -2,6 +2,7 @@
 title: "Counting Trees"
 author: Nathaniel Bos
 date: 2026-11-24
+edit: 2026-11-30
 ---
 
 The [formal language](https://en.wikipedia.org/wiki/Formal_language) of
@@ -10,19 +11,19 @@ balanced strings of brackets
 $$\mathcal{D} = \{~\epsilon,\,\texttt{()},\,\texttt{(())},\,\texttt{()()},
 \,\texttt{((()))},\,\texttt{(()())},\,...~\}$$
 
-named the [Dyck language](https://en.wikipedia.org/wiki/Dyck_language),
-containing strings called **Dyck words**, always have, for a given
-length $2n$, a matching set of $n$ opening brackets and $n$ closing
-brackets.
+is named the [Dyck
+language](https://en.wikipedia.org/wiki/Dyck_language). Its member
+strings, called **Dyck words**, always have for a given length $2n$, a
+matching set of $n$ opening brackets and $n$ closing brackets.
 
-Any string of brackets with more closing than opening brackets in any of
-its prefixes, like
+Any string with a prefix containing more closing than opening brackets,
+like
 
 $$\texttt{)()(} ~\notin~ \mathcal{D}$$
 
 is excluded from this language.
 
-The number of Dyck words of a given length $n$ is given by the
+The *number* of Dyck words of a given length $2n$ is given by the
 $n$<sup>th</sup> [Catalan
 number](https://en.wikipedia.org/wiki/Catalan_number)
 
@@ -57,7 +58,7 @@ We show three such mappings below.
 ## Rooted, Ordered Trees
 
 Trees which are rooted (as is usually expected of trees) and ordered
-(meaning sibling order is significant) map naturally onto Dyck words, by
+(meaning sibling order is significant) map naturally onto Dyck words by
 interpreting the nesting of parentheses as parent and children in the
 tree, with empty sets $\texttt{()}$ corresponding to leaves.
 
@@ -74,31 +75,31 @@ order of sibling sub-trees. For $\mathcal{D_3}\texttt{[1,2,3]}$:
 |                               |                               |                               |
 
 Although every pair of parentheses can be thought of as a node, the root
-node does not appear as such in the word, but can be thought of as
-implicit.
+node does not appear as such in the word, but can be thought of as an
+implicit overarching pair of brackets.
 
 | ![](res/trees/general/t5.svg)                   |
 |:------------------------------------------------|
 | $$\mathcal{D_3}\texttt{[4]} = \texttt{()()()}$$ |
 
-Which gives, for the class of ordered trees of $n+1$ nodes, a
-correspondance to Dyck words of length $2n$, with cardinality given by
-the Catalan number $C_n$.
+Meaning that for Dyck words of length $2n$, with cardinality given by
+ethe Catalan number $C_n$, we have the class of ordered trees of $n+1$
+nodes, or $n$ non-root nodes.
 
 ## Binary Trees
 
 Binary trees, in the simplest sense, have for each node either a left
 child, a right child, or both, unless the node is a leaf. This means
 that we differentiate between a left- or right-child even if that node
-has no siblings, unlike in the previous section.
+has no siblings (unlike in the previous section).
 
-These binary trees map onto non-binary trees through a so called
+These binary trees map onto non-binary trees through the so called
 ["left-child right-sibling
 representation"](https://en.wikipedia.org/wiki/Left-child_right-sibling_binary_tree).
 
-Every first child connection is introduced as a node to the left (or
-root) of its parent and each successive sibling is introduced as a node
-to the right (child) of its previous sibling.
+Every first child connection of the non-binary tree is introduced as a
+node to the left (or root) of its parent and each successive sibling is
+introduced as a node to the right (child) of its previous sibling.
 
 | ![](res/trees/binary/t1.svg)                    | ![](res/trees/binary/t2.svg)                    |
 |:-----------------------------------------------:|:-----------------------------------------------:|
@@ -106,12 +107,13 @@ to the right (child) of its previous sibling.
 
 In other words, to get a binary tree from a non-binary tree:
 
-- discard the root node and its edges
-- discard all edges besides those going from the first sibling to its
-  parent (left-child)
-- connect with an edge every sibling after the first to its previous
-  sibling (right-sibling)
-- rotate tree 45° clockwise
+1. Discard the root node and its edges;
+2. Discard all edges besides those going from the first sibling to its
+   parent (left-child);
+3. Connect with an edge every sibling after the first to its previous
+   sibling (right-sibling);
+4. Rotate tree 45° clockwise (child-parent edges go on the left,
+   sibling-sibling edges go on the right).
 
 | ![](res/trees/binary/t3.svg)                     |
 |:------------------------------------------------:|
@@ -127,19 +129,20 @@ Dyck words of length $2n$, with cardinality $C_n$.
 
 ## Full Binary Trees
 
-Restricting the space to binary trees where every non-leaf node has
-exactly two children---like expressions built fromt binray
-operators---we get for a Dyck word of length $2n$, trees with $n+1$
-leaves, or $2n-1$ total nodes.
+Shifting to the domain of binary trees where non-leaf nodes have exactly
+two children---e.g. syntax trees built from binary operators---we get
+for a Dyck word of length $2n$, trees with $2n-1$ total nodes, or $n+1$
+leaves.
 
 | ![](res/trees/binary-full/t1.svg)               | ![](res/trees/binary-full/t2.svg)               |
 |:-----------------------------------------------:|:-----------------------------------------------:|
 | $$\mathcal{D_3}\texttt{[0]} = \texttt{((()))}$$ | $$\mathcal{D_3}\texttt{[1]} = \texttt{(()())}$$ |
 
 The mapping matches the "left-child right-sibling" representation of the
-non-full binary trees, except that every node becomes an internal one,
-leaves getting two children and unsaturated internal nodes becoming
-saturated.
+non-full binary trees, except that every node of the simple binary tree
+becomes an internal one in the full binary tree, leaves get two new
+(leaf) children, and unsaturated internal nodes become saturated with a
+new (leaf) child on the missing side.
 
 | ![](res/trees/binary-full/t3.svg)               |
 |:-----------------------------------------------:|
@@ -161,9 +164,33 @@ $$\begin{align}
 I(\mathcal{D_n}) &= \log V(\mathcal{D_n})\\[5pt]
 	&= \log C_n\\[5pt]
 	&= \log \left(\frac{(2n)!}{(n+1)!\,n!}\right)\\[5pt]
-	&= \log ((2n!)) - \log ((n+1)!) - \log (n!)
+	&= \log (2n)! - \log (n+1)! - \log n!
 \end{align}$$
 
 which grows on the order of $O(n)$.
 
 ![](res/trees/plots/on.svg)
+
+Expanding the three terms using [Stirling's
+approximation](https://en.wikipedia.org/wiki/Stirling%27s_approximation):
+
+$$\log n! = n \log n - n + O(\log n),$$
+
+and the same for $n+1$
+
+$$\begin{align}
+\log (n+1)! &= \log(n+1) + \log n!\\[5pt]
+	&= n \log n - n + O(\log n),
+\end{align}$$
+
+we get
+
+$$\begin{align}
+I(\mathcal{D_n}) &= \log (2n)! - \log (n+1)! - \log n!\\[5pt]
+	&= 2n \log 2n - 2n + O(\log n)\\
+	&~~~~~ -2\left( n \log n - n + O(\log n) \right)\\[5pt]
+	&= 2n \log 2n - 2n + O(\log n)\\
+	&~~~~~ -2n \log n + 2n - O(\log n)\\[5pt]
+	&= 2n \log 2 + O(\log n)\\[5pt]
+	&= O(n)
+\end{align}$$

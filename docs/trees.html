@@ -68,6 +68,8 @@
     by Nathaniel Bos
     
     
+    <span class="edit-note">· Last edited November 30, 2026</span>
+    
   </section>
   <section>
     
@@ -75,15 +77,15 @@
 balanced strings of brackets</p>
 <p><span class="math display">\[\mathcal{D} = \{~\epsilon,\,\texttt{()},\,\texttt{(())},\,\texttt{()()},
 \,\texttt{((()))},\,\texttt{(()())},\,...~\}\]</span></p>
-<p>named the <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Dyck_language">Dyck language</a>,
-containing strings called <strong>Dyck words</strong>, always have, for a given
-length <span class="math inline">\(2n\)</span>, a matching set of <span class="math inline">\(n\)</span> opening brackets and <span class="math inline">\(n\)</span> closing
-brackets.</p>
-<p>Any string of brackets with more closing than opening brackets in any of
-its prefixes, like</p>
+<p>is named the <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Dyck_language">Dyck
+language</a>. Its member
+strings, called <strong>Dyck words</strong>, always have for a given length <span class="math inline">\(2n\)</span>, a
+matching set of <span class="math inline">\(n\)</span> opening brackets and <span class="math inline">\(n\)</span> closing brackets.</p>
+<p>Any string with a prefix containing more closing than opening brackets,
+like</p>
 <p><span class="math display">\[\texttt{)()(} ~\notin~ \mathcal{D}\]</span></p>
 <p>is excluded from this language.</p>
-<p>The number of Dyck words of a given length <span class="math inline">\(n\)</span> is given by the
+<p>The <em>number</em> of Dyck words of a given length <span class="math inline">\(2n\)</span> is given by the
 <span class="math inline">\(n\)</span><sup>th</sup> <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Catalan_number">Catalan
 number</a></p>
 <p><span class="math display">\[|\mathcal{D_n}| = C_n,\]</span></p>
@@ -117,7 +119,7 @@ us to rank and unrank—and therefore efficiently serialize
 </div>
 <h2 data-number="1" id="rooted-ordered-trees"><span class="header-section-number">1</span> Rooted, Ordered Trees</h2>
 <p>Trees which are rooted (as is usually expected of trees) and ordered
-(meaning sibling order is significant) map naturally onto Dyck words, by
+(meaning sibling order is significant) map naturally onto Dyck words by
 interpreting the nesting of parentheses as parent and children in the
 tree, with empty sets <span class="math inline">\(\texttt{()}\)</span> corresponding to leaves.</p>
 <table>
@@ -161,8 +163,8 @@ order of sibling sub-trees. For <span class="math inline">\(\mathcal{D_3}\texttt
 </tbody>
 </table>
 <p>Although every pair of parentheses can be thought of as a node, the root
-node does not appear as such in the word, but can be thought of as
-implicit.</p>
+node does not appear as such in the word, but can be thought of as an
+implicit overarching pair of brackets.</p>
 <table>
 <thead>
 <tr>
@@ -175,20 +177,20 @@ implicit.</p>
 </tr>
 </tbody>
 </table>
-<p>Which gives, for the class of ordered trees of <span class="math inline">\(n+1\)</span> nodes, a
-correspondance to Dyck words of length <span class="math inline">\(2n\)</span>, with cardinality given by
-the Catalan number <span class="math inline">\(C_n\)</span>.</p>
+<p>Meaning that for Dyck words of length <span class="math inline">\(2n\)</span>, with cardinality given by
+ethe Catalan number <span class="math inline">\(C_n\)</span>, we have the class of ordered trees of <span class="math inline">\(n+1\)</span>
+nodes, or <span class="math inline">\(n\)</span> non-root nodes.</p>
 <h2 data-number="2" id="binary-trees"><span class="header-section-number">2</span> Binary Trees</h2>
 <p>Binary trees, in the simplest sense, have for each node either a left
 child, a right child, or both, unless the node is a leaf. This means
 that we differentiate between a left- or right-child even if that node
-has no siblings, unlike in the previous section.</p>
-<p>These binary trees map onto non-binary trees through a so called
+has no siblings (unlike in the previous section).</p>
+<p>These binary trees map onto non-binary trees through the so called
 <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Left-child_right-sibling_binary_tree">“left-child right-sibling
 representation”</a>.</p>
-<p>Every first child connection is introduced as a node to the left (or
-root) of its parent and each successive sibling is introduced as a node
-to the right (child) of its previous sibling.</p>
+<p>Every first child connection of the non-binary tree is introduced as a
+node to the left (or root) of its parent and each successive sibling is
+introduced as a node to the right (child) of its previous sibling.</p>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -208,14 +210,15 @@ to the right (child) of its previous sibling.</p>
 </tbody>
 </table>
 <p>In other words, to get a binary tree from a non-binary tree:</p>
-<ul>
-<li>discard the root node and its edges</li>
-<li>discard all edges besides those going from the first sibling to its
-parent (left-child)</li>
-<li>connect with an edge every sibling after the first to its previous
-sibling (right-sibling)</li>
-<li>rotate tree 45° clockwise</li>
-</ul>
+<ol type="1">
+<li>Discard the root node and its edges;</li>
+<li>Discard all edges besides those going from the first sibling to its
+parent (left-child);</li>
+<li>Connect with an edge every sibling after the first to its previous
+sibling (right-sibling);</li>
+<li>Rotate tree 45° clockwise (child-parent edges go on the left,
+sibling-sibling edges go on the right).</li>
+</ol>
 <table>
 <thead>
 <tr>
@@ -250,10 +253,10 @@ sibling (right-sibling)</li>
 to nodes in this binary representation, we have trees of <span class="math inline">\(n\)</span> nodes for
 Dyck words of length <span class="math inline">\(2n\)</span>, with cardinality <span class="math inline">\(C_n\)</span>.</p>
 <h2 data-number="3" id="full-binary-trees"><span class="header-section-number">3</span> Full Binary Trees</h2>
-<p>Restricting the space to binary trees where every non-leaf node has
-exactly two children—like expressions built fromt binray
-operators—we get for a Dyck word of length <span class="math inline">\(2n\)</span>, trees with <span class="math inline">\(n+1\)</span>
-leaves, or <span class="math inline">\(2n-1\)</span> total nodes.</p>
+<p>Shifting to the domain of binary trees where non-leaf nodes have exactly
+two children—e.g. syntax trees built from binary operators—we get
+for a Dyck word of length <span class="math inline">\(2n\)</span>, trees with <span class="math inline">\(2n-1\)</span> total nodes, or <span class="math inline">\(n+1\)</span>
+leaves.</p>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -273,9 +276,10 @@ leaves, or <span class="math inline">\(2n-1\)</span> total nodes.</p>
 </tbody>
 </table>
 <p>The mapping matches the “left-child right-sibling” representation of the
-non-full binary trees, except that every node becomes an internal one,
-leaves getting two children and unsaturated internal nodes becoming
-saturated.</p>
+non-full binary trees, except that every node of the simple binary tree
+becomes an internal one in the full binary tree, leaves get two new
+(leaf) children, and unsaturated internal nodes become saturated with a
+new (leaf) child on the missing side.</p>
 <table>
 <thead>
 <tr>
@@ -316,10 +320,28 @@ for a Dyck word of length <span class="math inline">\(2n\)</span>,</p>
 I(\mathcal{D_n}) &amp;= \log V(\mathcal{D_n})\\[5pt]
 	&amp;= \log C_n\\[5pt]
 	&amp;= \log \left(\frac{(2n)!}{(n+1)!\,n!}\right)\\[5pt]
-	&amp;= \log ((2n!)) - \log ((n+1)!) - \log (n!)
+	&amp;= \log (2n)! - \log (n+1)! - \log n!
 \end{align}\]</span></p>
 <p>which grows on the order of <span class="math inline">\(O(n)\)</span>.</p>
 <p><img src="res/trees/plots/on.svg" /></p>
+<p>Expanding the three terms using <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Stirling%27s_approximation">Stirling’s
+approximation</a>:</p>
+<p><span class="math display">\[\log n! = n \log n - n + O(\log n),\]</span></p>
+<p>and the same for <span class="math inline">\(n+1\)</span></p>
+<p><span class="math display">\[\begin{align}
+\log (n+1)! &amp;= \log(n+1) + \log n!\\[5pt]
+	&amp;= n \log n - n + O(\log n),
+\end{align}\]</span></p>
+<p>we get</p>
+<p><span class="math display">\[\begin{align}
+I(\mathcal{D_n}) &amp;= \log (2n)! - \log (n+1)! - \log n!\\[5pt]
+	&amp;= 2n \log 2n - 2n + O(\log n)\\
+	&amp;~~~~~ -2\left( n \log n - n + O(\log n) \right)\\[5pt]
+	&amp;= 2n \log 2n - 2n + O(\log n)\\
+	&amp;~~~~~ -2n \log n + 2n - O(\log n)\\[5pt]
+	&amp;= 2n \log 2 + O(\log n)\\[5pt]
+	&amp;= O(n)
+\end{align}\]</span></p>
   </section>
   <footer>
     <a href="./">Return</a>

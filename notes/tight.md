@@ -2,7 +2,7 @@
 title: "Generating Random Joint Types on Text"
 author: Nathaniel Bos
 date: 2026-11-19
-<!-- edit: 2026-11-19 -->
+edit: 2026-11-26
 ---
 
 This is a section removed from [this post](types.html), kept only for
