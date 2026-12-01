@@ -16,6 +16,14 @@ language](https://en.wikipedia.org/wiki/Dyck_language). Its member
 strings, called **Dyck words**, always have for a given length $2n$, a
 matching set of $n$ opening brackets and $n$ closing brackets.
 
+$$\begin{align}
+\mathcal{D} &= \mathcal{D}_0 ~\cup~ \mathcal{D}_1 ~\cup~ \mathcal{D}_2 ~\cup~ \mathcal{D}_3 ~\cup~ ...\\[5pt]
+&= \{~\underbrace{\epsilon,}_{\displaystyle\vphantom{\prod}\mathcal{D}_0}\,
+	\underbrace{\texttt{()},}_{\displaystyle\vphantom{\prod}\mathcal{D}_1}\,
+	\underbrace{\texttt{(())},\,\texttt{()()},}_{\displaystyle\vphantom{\prod}\mathcal{D}_2}\,\,
+	\underbrace{\texttt{((()))},\,\texttt{(()())},\,...}_{\displaystyle\vphantom{\prod}\mathcal{D}_3}~\}
+\end{align}$$
+
 Any string with a prefix containing more closing than opening brackets,
 like
 

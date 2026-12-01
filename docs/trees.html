@@ -81,6 +81,13 @@ balanced strings of brackets</p>
 language</a>. Its member
 strings, called <strong>Dyck words</strong>, always have for a given length <span class="math inline">\(2n\)</span>, a
 matching set of <span class="math inline">\(n\)</span> opening brackets and <span class="math inline">\(n\)</span> closing brackets.</p>
+<p><span class="math display">\[\begin{align}
+\mathcal{D} &amp;= \mathcal{D}_0 ~\cup~ \mathcal{D}_1 ~\cup~ \mathcal{D}_2 ~\cup~ \mathcal{D}_3 ~\cup~ ...\\[5pt]
+&amp;= \{~\underbrace{\epsilon,}_{\displaystyle\vphantom{\prod}\mathcal{D}_0}\,
+	\underbrace{\texttt{()},}_{\displaystyle\vphantom{\prod}\mathcal{D}_1}\,
+	\underbrace{\texttt{(())},\,\texttt{()()},}_{\displaystyle\vphantom{\prod}\mathcal{D}_2}\,\,
+	\underbrace{\texttt{((()))},\,\texttt{(()())},\,...}_{\displaystyle\vphantom{\prod}\mathcal{D}_3}~\}
+\end{align}\]</span></p>
 <p>Any string with a prefix containing more closing than opening brackets,
 like</p>
 <p><span class="math display">\[\texttt{)()(} ~\notin~ \mathcal{D}\]</span></p>

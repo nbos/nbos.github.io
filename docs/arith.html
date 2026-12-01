@@ -364,7 +364,71 @@ n\)</span> longer.</p></li>
 must be prepended to each message in binary, letting the decoder know
 exactly where to stop the recursion. A direct binary encoding of a
 positive integer has a similar <span class="math inline">\(\lfloor\log_2n + 1\rfloor\)</span> bit cost:</p>
-<p><img src="res/arith/binarylengths.svg" /></p>
+<style>
+  .table-wrap table {
+    margin: 0 auto;
+  }
+  .table-wrap th {
+    padding-block: 1.2rem;
+  }
+</style>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th><span class="math inline">\(n\)</span></th>
+<th><span class="math inline">\((n)_2\)</span></th>
+<th><span class="math inline">\(\mathrm{len}(n)_2\)</span></th>
+<th><span class="math inline">\(\log_2 (n)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(1\)</span></td>
+<td><span class="math inline">\(1\)</span></td>
+<td><span class="math inline">\(1\)</span></td>
+<td><span class="math inline">\(0.00\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(2\)</span></td>
+<td><span class="math inline">\(10\)</span></td>
+<td><span class="math inline">\(2\)</span></td>
+<td><span class="math inline">\(1.00\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(5\)</span></td>
+<td><span class="math inline">\(101\)</span></td>
+<td><span class="math inline">\(3\)</span></td>
+<td><span class="math inline">\(2.32\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(50\)</span></td>
+<td><span class="math inline">\(110010\)</span></td>
+<td><span class="math inline">\(6\)</span></td>
+<td><span class="math inline">\(5.64\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(100\)</span></td>
+<td><span class="math inline">\(1100100\)</span></td>
+<td><span class="math inline">\(7\)</span></td>
+<td><span class="math inline">\(6.64\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(10,000\)</span></td>
+<td><span class="math inline">\(110011100010000\)</span></td>
+<td><span class="math inline">\(14\)</span></td>
+<td><span class="math inline">\(13.29\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(1,000,000\)</span></td>
+<td><span class="math inline">\(11110100001001000000\)</span></td>
+<td><span class="math inline">\(20\)</span></td>
+<td><span class="math inline">\(19.93\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- ![](res/arith/binarylengths.svg) -->
 <p>but simply prepending this code to the message’s code makes it
 impossible to determine where the length’s code stops and the message’s
 begins.</p>

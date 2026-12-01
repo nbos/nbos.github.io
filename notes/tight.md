@@ -13,8 +13,6 @@ types](types.html#joints-of-unions) for the hill-climbing algorithm.
 incrementally, with constraint-propagation after each uniformly selected
 component---arguably still naive, but the output looks random)*
 
-$$$$
-
 ## Definitions
 
 We work on a single string of symbols. A pair of consecutive symbols on

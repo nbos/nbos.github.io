@@ -375,7 +375,27 @@ must be prepended to each message in binary, letting the decoder know
 exactly where to stop the recursion. A direct binary encoding of a
 positive integer has a similar $\lfloor\log_2n + 1\rfloor$ bit cost:
 
-![](res/arith/binarylengths.svg)
+<style>
+  .table-wrap table {
+    margin: 0 auto;
+  }
+  .table-wrap th {
+    padding-block: 1.2rem;
+  }
+</style>
+::: {.table-wrap}
+| $n$         | $(n)_2$                | $\mathrm{len}(n)_2$ | $\log_2 (n)$ |
+|-------------|------------------------|---------------------|--------------|
+| $1$         | $1$                    | $1$                 | $0.00$       |
+| $2$         | $10$                   | $2$                 | $1.00$       |
+| $5$         | $101$                  | $3$                 | $2.32$       |
+| $50$        | $110010$               | $6$                 | $5.64$       |
+| $100$       | $1100100$              | $7$                 | $6.64$       |
+| $10,000$    | $110011100010000$      | $14$                | $13.29$      |
+| $1,000,000$ | $11110100001001000000$ | $20$                | $19.93$      |
+:::
+
+<!-- ![](res/arith/binarylengths.svg) -->
 
 but simply prepending this code to the message's code makes it
 impossible to determine where the length's code stops and the message's
