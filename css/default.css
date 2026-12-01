@@ -95,18 +95,6 @@ img {
     margin: 0 auto;
 }
 
-table {
-    margin: 0 auto;
-}
-
-table img {
-    scale: 0.8;
-}
-
-table col {
-    width: auto !important;
-}
-
 a {
     color: var(--color-text-link);
 }
@@ -210,10 +198,6 @@ pre {
     img {
         max-width: 70%;
     }
-
-    table img {
-        max-width: 100%;
-    }
 }
 
 html.dark-mode {
@@ -233,7 +217,7 @@ html.dark-mode body {
 
 /* Table of Contents */
 .toc {
-    border: 1px solid var(--color-border);   /* thin black line */
+    bordqer: 1px solid var(--color-border);   /* thin black line */
     padding: var(--spacing-xs) var(--spacing-md);
     /* margin-bottom: var(--spacing-lg); */
     display: inline-block;

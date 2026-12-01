@@ -68,7 +68,7 @@
     by Nathaniel Bos
     
     
-    <span class="edit-note">· Last edited November 30, 2026</span>
+    <span class="edit-note">· Last edited December  1, 2026</span>
     
   </section>
   <section>
@@ -97,11 +97,13 @@ C_n &amp;= \frac{1}{n+1}{2n \choose n}\\[5pt]
 \end{align}\]</span></p>
 <p>a function on integers <span class="math inline">\(n \ge 0\)</span>, making the rapidly growing
 <a target="_blank" rel="noopener" href="https://oeis.org/A000108">series</a>:</p>
-<pre><code>+-----+---+---+---+---+----+----+-----+-----+-----
-| n   | 0   1   2   3    4   5     6     7    ...
-+-----+---+---+---+---+----+----+-----+-----+-----
-| C_n | 1   1   2   5   14   42   132   429   ...
-+-----+---+---+---+---+----+----+-----+-----+-----</code></pre>
+<p><span class="math display">\[\begin{array}{|c|cccccccccc}
+\hline
+{\vphantom{\displaystyle\prod}} n &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 &amp; 8 &amp; ...\\
+\hline
+{\vphantom{\displaystyle\prod}} C_n &amp; 1 &amp; 1 &amp; 2 &amp; 5 &amp; 14 &amp; 42 &amp; 132 &amp; 429 &amp; 1430 &amp; ...\\
+\hline
+\end{array}\]</span></p>
 <p>We are interested in these numbers since Dyck words have a one-to-one
 mapping on different classes of trees. Being able to count them allows
 us to rank and unrank—and therefore efficiently serialize
@@ -114,141 +116,127 @@ us to rank and unrank—and therefore efficiently serialize
 <li><a href="#rooted-ordered-trees" id="toc-rooted-ordered-trees"><span class="toc-section-number">1</span> Rooted, Ordered Trees</a></li>
 <li><a href="#binary-trees" id="toc-binary-trees"><span class="toc-section-number">2</span> Binary Trees</a></li>
 <li><a href="#full-binary-trees" id="toc-full-binary-trees"><span class="toc-section-number">3</span> Full Binary Trees</a></li>
-<li><a href="#code-length" id="toc-code-length"><span class="toc-section-number">4</span> Code Length</a></li>
+<li><a href="#code-length" id="toc-code-length"><span class="toc-section-number">4</span> Code Length</a>
+<ul>
+<li><a href="#demonstration" id="toc-demonstration"><span class="toc-section-number">4.1</span> Demonstration</a></li>
+</ul></li>
 </ul>
 </div>
 <h2 data-number="1" id="rooted-ordered-trees"><span class="header-section-number">1</span> Rooted, Ordered Trees</h2>
 <p>Trees which are rooted (as is usually expected of trees) and ordered
-(meaning sibling order is significant) map naturally onto Dyck words by
-interpreting the nesting of parentheses as parent and children in the
-tree, with empty sets <span class="math inline">\(\texttt{()}\)</span> corresponding to leaves.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;"><img src="res/trees/general/t1.svg" /></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><span class="math display">\[\mathcal{D_3}\texttt{[0]} = \texttt{((()))}\]</span></td>
-</tr>
-</tbody>
-</table>
-<p>The order of the concatenation of sub-Dyck expression is preserved as
-order of sibling sub-trees. For <span class="math inline">\(\mathcal{D_3}\texttt{[1,2,3]}\)</span>:</p>
-<table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
-<thead>
-<tr>
-<th style="text-align: center;"><img src="res/trees/general/t2.svg" /></th>
-<th style="text-align: center;"><img src="res/trees/general/t3.svg" /></th>
-<th style="text-align: center;"><img src="res/trees/general/t4.svg" /></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;"><span class="math display">\[\texttt{(()())}\]</span></td>
-<td style="text-align: center;"><span class="math display">\[\texttt{(())()}\]</span></td>
-<td style="text-align: center;"><span class="math display">\[\texttt{()(())}\]</span></td>
-</tr>
-<tr>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-</tr>
-</tbody>
-</table>
+(meaning sibling order is significant) map one-to-one with Dyck words by
+interpreting nested parentheses as parent and children in the tree, with
+empty sets <span class="math inline">\(\texttt{()}\)</span> corresponding to leaves.</p>
+<style>
+  .trees {
+    display: flex;
+	justify-content: center;
+	align-items: flex-end;
+  }
+  .trees figure {
+    margin: 0;
+  }
+  .trees img {
+	max-width: 100%;
+  }
+</style>
+<div class="trees">
+<!-- 44.00 260.00 -->
+<figure>
+<img src="res/trees/general/t1.svg" style="width:33.0%" alt="\mathcal{D_3}\texttt{[0]} = \texttt{((()))}" />
+<figcaption aria-hidden="true"><span class="math display">\[\mathcal{D_3}\texttt{[0]} = \texttt{((()))}\]</span></figcaption>
+</figure>
+<p>     <br />
+</p>
+<!-- 98.00 188.00 -->
+<figure>
+<img src="res/trees/general/t2.svg" style="width:73.5%" alt="\mathcal{D_3}\texttt{[1]} = \texttt{(()())}" />
+<figcaption aria-hidden="true"><span class="math display">\[\mathcal{D_3}\texttt{[1]} = \texttt{(()())}\]</span></figcaption>
+</figure>
+</div>
+<p>The order of concatenated Dyck sub-expressions is preserved as order of
+sibling sub-trees. For example, <span class="math inline">\(\mathcal{D_3}\texttt{[2,3]}\)</span>:</p>
+<div class="trees">
+<!-- 98.00 188.00 -->
+<figure>
+<img src="res/trees/general/t3.svg" style="width:73.5%" alt="\mathcal{D_3}\texttt{[2]} = \texttt{(())()}" />
+<figcaption aria-hidden="true"><span class="math display">\[\mathcal{D_3}\texttt{[2]} = \texttt{(())()}\]</span></figcaption>
+</figure>
+<p>     <br />
+</p>
+<!-- 98.00 188.00 -->
+<figure>
+<img src="res/trees/general/t4.svg" style="width:73.5%" alt="\mathcal{D_3}\texttt{[3]} = \texttt{()(())}" />
+<figcaption aria-hidden="true"><span class="math display">\[\mathcal{D_3}\texttt{[3]} = \texttt{()(())}\]</span></figcaption>
+</figure>
+</div>
 <p>Although every pair of parentheses can be thought of as a node, the root
-node does not appear as such in the word, but can be thought of as an
+node does not appear as such in the word. It can be thought of as an
 implicit overarching pair of brackets.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;"><img src="res/trees/general/t5.svg" /></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><span class="math display">\[\mathcal{D_3}\texttt{[4]} = \texttt{()()()}\]</span></td>
-</tr>
-</tbody>
-</table>
+<div class="trees">
+<!-- 152.00 116.00 -->
+<figure>
+<img src="res/trees/general/t5.svg" style="width:78.0%" alt="\mathcal{D_3}\texttt{[4]} = \texttt{()()()}" />
+<figcaption aria-hidden="true"><span class="math display">\[\mathcal{D_3}\texttt{[4]} = \texttt{()()()}\]</span></figcaption>
+</figure>
+</div>
 <p>Meaning that for Dyck words of length <span class="math inline">\(2n\)</span>, with cardinality given by
-ethe Catalan number <span class="math inline">\(C_n\)</span>, we have the class of ordered trees of <span class="math inline">\(n+1\)</span>
+the Catalan number <span class="math inline">\(C_n\)</span>, we have the class of ordered trees of <span class="math inline">\(n+1\)</span>
 nodes, or <span class="math inline">\(n\)</span> non-root nodes.</p>
 <h2 data-number="2" id="binary-trees"><span class="header-section-number">2</span> Binary Trees</h2>
-<p>Binary trees, in the simplest sense, have for each node either a left
-child, a right child, or both, unless the node is a leaf. This means
-that we differentiate between a left- or right-child even if that node
-has no siblings (unlike in the previous section).</p>
-<p>These binary trees map onto non-binary trees through the so called
-<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Left-child_right-sibling_binary_tree">“left-child right-sibling
+<p><a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Binary_tree">Binary trees</a>, in the
+simplest sense, have for each node either a left child, a right child,
+or both, unless the node is a leaf. This means that we differentiate
+between a left- or right-child even if that node has no siblings (unlike
+in the previous section).</p>
+<p>These binary trees map one-to-one with the non-binary trees of the
+previous section through the so called <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Left-child_right-sibling_binary_tree">“left-child right-sibling
 representation”</a>.</p>
 <p>Every first child connection of the non-binary tree is introduced as a
 node to the left (or root) of its parent and each successive sibling is
 introduced as a node to the right (child) of its previous sibling.</p>
-<table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
-<thead>
-<tr>
-<th style="text-align: center;"><img src="res/trees/binary/t1.svg" /></th>
-<th style="text-align: center;"><img src="res/trees/binary/t2.svg" /></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;"><span class="math display">\[\mathcal{D_3}\texttt{[0]} = \texttt{((()))}\]</span></td>
-<td style="text-align: center;"><span class="math display">\[\mathcal{D_3}\texttt{[1]} = \texttt{(()())}\]</span></td>
-</tr>
-</tbody>
-</table>
-<p>In other words, to get a binary tree from a non-binary tree:</p>
+<div class="trees">
+<!-- 125.00 188.00 -->
+<figure>
+<img src="res/trees/binary/t1.svg" style="width:78.0%" alt="\mathcal{D_3}\texttt{[0]} = \texttt{((()))}" />
+<figcaption aria-hidden="true"><span class="math display">\[\mathcal{D_3}\texttt{[0]} = \texttt{((()))}\]</span></figcaption>
+</figure>
+<!-- 125.00 188.00 -->
+<figure>
+<img src="res/trees/binary/t2.svg" style="width:78.0%" alt="\mathcal{D_3}\texttt{[1]} = \texttt{(()())}" />
+<figcaption aria-hidden="true"><span class="math display">\[\mathcal{D_3}\texttt{[1]} = \texttt{(()())}\]</span></figcaption>
+</figure>
+</div>
+<p>In other words, to get a binary tree from a non-binary tree according to
+this mapping:</p>
 <ol type="1">
 <li>Discard the root node and its edges;</li>
-<li>Discard all edges besides those going from the first sibling to its
-parent (left-child);</li>
+<li>Discard all edges besides those going from first (leftmost) siblings
+to their parent (“left-child”);</li>
 <li>Connect with an edge every sibling after the first to its previous
-sibling (right-sibling);</li>
+sibling (“right-sibling”);</li>
 <li>Rotate tree 45° clockwise (child-parent edges go on the left,
 sibling-sibling edges go on the right).</li>
 </ol>
-<table>
-<thead>
-<tr>
-<th style="text-align: center;"><img src="res/trees/binary/t3.svg" /></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;"><span class="math display">\[\mathcal{D_3}\texttt{[2]} = \texttt{(())()}\]</span></td>
-</tr>
-</tbody>
-</table>
-<table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
-<thead>
-<tr>
-<th style="text-align: center;"><img src="res/trees/binary/t4.svg" /></th>
-<th style="text-align: center;"><img src="res/trees/binary/t5.svg" /></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;"><span class="math display">\[\mathcal{D_3}\texttt{[3]} = \texttt{()(())}\]</span></td>
-<td style="text-align: center;"><span class="math display">\[\mathcal{D_3}\texttt{[4]} = \texttt{()()()}\]</span></td>
-</tr>
-</tbody>
-</table>
+<div class="trees">
+<!-- 98.00 116.00 -->
+<figure>
+<img src="res/trees/binary/t3.svg" style="width:73.5%" alt="\mathcal{D_3}\texttt{[2]} = \texttt{(())()}" />
+<figcaption aria-hidden="true"><span class="math display">\[\mathcal{D_3}\texttt{[2]} = \texttt{(())()}\]</span></figcaption>
+</figure>
+</div>
+<div class="trees">
+<!-- 125.00 188.00 -->
+<figure>
+<img src="res/trees/binary/t4.svg" style="width:78.0%" alt="\mathcal{D_3}\texttt{[3]} = \texttt{()(())}" />
+<figcaption aria-hidden="true"><span class="math display">\[\mathcal{D_3}\texttt{[3]} = \texttt{()(())}\]</span></figcaption>
+</figure>
+<!-- 125.00 188.00 -->
+<figure>
+<img src="res/trees/binary/t5.svg" style="width:78.0%" alt="\mathcal{D_3}\texttt{[4]} = \texttt{()()()}" />
+<figcaption aria-hidden="true"><span class="math display">\[\mathcal{D_3}\texttt{[4]} = \texttt{()()()}\]</span></figcaption>
+</figure>
+</div>
 <p>Notice that, since edges in the non-binary tree equivalent corresponds
 to nodes in this binary representation, we have trees of <span class="math inline">\(n\)</span> nodes for
 Dyck words of length <span class="math inline">\(2n\)</span>, with cardinality <span class="math inline">\(C_n\)</span>.</p>
@@ -257,62 +245,45 @@ Dyck words of length <span class="math inline">\(2n\)</span>, with cardinality <
 two children—e.g. syntax trees built from binary operators—we get
 for a Dyck word of length <span class="math inline">\(2n\)</span>, trees with <span class="math inline">\(2n-1\)</span> total nodes, or <span class="math inline">\(n+1\)</span>
 leaves.</p>
-<table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
-<thead>
-<tr>
-<th style="text-align: center;"><img src="res/trees/binary-full/t1.svg" /></th>
-<th style="text-align: center;"><img src="res/trees/binary-full/t2.svg" /></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;"><span class="math display">\[\mathcal{D_3}\texttt{[0]} = \texttt{((()))}\]</span></td>
-<td style="text-align: center;"><span class="math display">\[\mathcal{D_3}\texttt{[1]} = \texttt{(()())}\]</span></td>
-</tr>
-</tbody>
-</table>
+<div class="trees">
+<!-- 152.00 260.00 -->
+<figure>
+<img src="res/trees/binary-full/t1.svg" style="width:78.0%" alt="\mathcal{D_3}\texttt{[0]} = \texttt{((()))}" />
+<figcaption aria-hidden="true"><span class="math display">\[\mathcal{D_3}\texttt{[0]} = \texttt{((()))}\]</span></figcaption>
+</figure>
+<!-- 125.00 260.00 -->
+<figure>
+<img src="res/trees/binary-full/t2.svg" style="width:78.0%" alt="\mathcal{D_3}\texttt{[1]} = \texttt{(()())}" />
+<figcaption aria-hidden="true"><span class="math display">\[\mathcal{D_3}\texttt{[1]} = \texttt{(()())}\]</span></figcaption>
+</figure>
+</div>
 <p>The mapping matches the “left-child right-sibling” representation of the
 non-full binary trees, except that every node of the simple binary tree
 becomes an internal one in the full binary tree, leaves get two new
 (leaf) children, and unsaturated internal nodes become saturated with a
 new (leaf) child on the missing side.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: center;"><img src="res/trees/binary-full/t3.svg" /></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;"><span class="math display">\[\mathcal{D_3}\texttt{[2]} = \texttt{(())()}\]</span></td>
-</tr>
-</tbody>
-</table>
-<table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
-<thead>
-<tr>
-<th style="text-align: center;"><img src="res/trees/binary-full/t4.svg" /></th>
-<th style="text-align: center;"><img src="res/trees/binary-full/t5.svg" /></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;"><span class="math display">\[\mathcal{D_3}\texttt{[3]} = \texttt{()(())}\]</span></td>
-<td style="text-align: center;"><span class="math display">\[\mathcal{D_3}\texttt{[4]} = \texttt{()()()}\]</span></td>
-</tr>
-</tbody>
-</table>
+<div class="trees">
+<!-- 206.00 188.00 -->
+<figure>
+<img src="res/trees/binary-full/t3.svg" style="width:78.0%" alt="\mathcal{D_3}\texttt{[2]} = \texttt{(())()}" />
+<figcaption aria-hidden="true"><span class="math display">\[\mathcal{D_3}\texttt{[2]} = \texttt{(())()}\]</span></figcaption>
+</figure>
+</div>
+<div class="trees">
+<!-- 125.00 260.00 -->
+<figure>
+<img src="res/trees/binary-full/t4.svg" style="width:78.0%" alt="\mathcal{D_3}\texttt{[3]} = \texttt{()(())}" />
+<figcaption aria-hidden="true"><span class="math display">\[\mathcal{D_3}\texttt{[3]} = \texttt{()(())}\]</span></figcaption>
+</figure>
+<!-- 152.00 260.00 -->
+<figure>
+<img src="res/trees/binary-full/t5.svg" style="width:78.0%" alt="\mathcal{D_3}\texttt{[4]} = \texttt{()()()}" />
+<figcaption aria-hidden="true"><span class="math display">\[\mathcal{D_3}\texttt{[4]} = \texttt{()()()}\]</span></figcaption>
+</figure>
+</div>
 <h2 data-number="4" id="code-length"><span class="header-section-number">4</span> Code Length</h2>
 <p>Code length (or
-<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Information_content">information</a> being
+<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Information_content">information</a>) being
 the logarithm of the
 <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Variety_(cybernetics)">variety</a>, we have
 for a Dyck word of length <span class="math inline">\(2n\)</span>,</p>
@@ -320,10 +291,11 @@ for a Dyck word of length <span class="math inline">\(2n\)</span>,</p>
 I(\mathcal{D_n}) &amp;= \log V(\mathcal{D_n})\\[5pt]
 	&amp;= \log C_n\\[5pt]
 	&amp;= \log \left(\frac{(2n)!}{(n+1)!\,n!}\right)\\[5pt]
-	&amp;= \log (2n)! - \log (n+1)! - \log n!
+	&amp;= \log (2n)! - \log (n+1)! - \log n!,
 \end{align}\]</span></p>
-<p>which grows on the order of <span class="math inline">\(O(n)\)</span>.</p>
+<p>a value which grows on the order of <span class="math inline">\(O(n)\)</span>.</p>
 <p><img src="res/trees/plots/on.svg" /></p>
+<h3 data-number="4.1" id="demonstration"><span class="header-section-number">4.1</span> Demonstration</h3>
 <p>Expanding the three terms using <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Stirling%27s_approximation">Stirling’s
 approximation</a>:</p>
 <p><span class="math display">\[\log n! = n \log n - n + O(\log n),\]</span></p>
