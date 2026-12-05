@@ -63,7 +63,7 @@
       <h1>Chunking with Types</h1>
       <article>
   <section class="header">
-    Posted on November 30, 2026
+    Posted on December  5, 2026
     
     by Nathaniel Bos
     
@@ -71,73 +71,109 @@
   </section>
   <section>
     
-<p>In a <a href="chunk.html">previous post</a>, we showed that inductively growing a
-simple
+<p>In a <a href="chunk.html">previous post</a>, we showed that extending a simple
 <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Categorical_distribution">categorical</a>
-text model using a greedy policy of maximal compression lead to a
-meaningful-looking
-<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Chunking_(psychology)">constructions</a>
-from the training data.</p>
-<p>To bring the model closer to being capable of generating some kind of
-<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Formal_grammar">grammar</a> by itself, <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Language_acquisition">as
-humans do</a>, we
-<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Algebraic_data_type">complete the logic</a>
-with the dual of chunking:
+text model by inductively introducing the count of co-occurrences of
+pairs of symbols could lead to meaningful-looking
+<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Chunking_(psychology)">constructions</a> and
+effective compression—in a way similar to
+<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Re-Pair">Re-Pair</a>.</p>
+<p>Here, we complete the logic of the model with the dual operation of
+construction,
 <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Cognitive_categorization">categorization</a>.</p>
-<p>While chunking was formalized as <em>joint</em> symbols—a concatenation of
-consecutive symbols—categories are formalized as <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Enumerated_type">sets of possible
-symbols</a> we refer to as
-<em>unions</em>.</p>
+<style>
+  .table-wrap th {
+    padding-block: 1.5rem;
+  }
+</style>
+<div class="table-wrap">
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 19%" />
+<col style="width: 22%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr>
+<th><a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Boolean_algebra">Boolean</a></th>
+<th><a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Type_theory">Type Theory</a></th>
+<th><a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Chomsky_normal_form">Grammar Rule</a></th>
+<th>Cognitive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Logical_conjunction">Conjunction</a> (<span class="math inline">\(\land\)</span>)</td>
+<td><a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Product_type">Product Type</a></td>
+<td><span class="math display">\[A \to BC\]</span></td>
+<td><a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Chunking_(psychology)">Chunking</a><br>(whole from parts)</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Logical_disjunction">Disjunction</a> (<span class="math inline">\(\lor\)</span>)</td>
+<td><a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Tagged_union">Sum Type</a></td>
+<td><span class="math display">\[A \to a\]</span></td>
+<td><a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Cognitive_categorization">Categorization</a><br>(instances of a type)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>While chunking was formalized as the recording of symbol co-occurrences
+(re-introduced as <em>joint</em>-symbols), categorization intuitively
+corresponds to <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Enumerated_type">sets of possible
+symbols</a>, or a
+<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Typology">type</a> of symbol.</p>
 
 <div class="toc">
 <div class="toc-title">Contents</div>
 <ul>
-<li><a href="#union-semantics-and-our-model" id="toc-union-semantics-and-our-model"><span class="toc-section-number">1</span> Union Semantics and our Model</a>
+<li><a href="#definition" id="toc-definition"><span class="toc-section-number">1</span> Definition</a>
 <ul>
-<li><a href="#information-of-a-categorical-model" id="toc-information-of-a-categorical-model"><span class="toc-section-number">1.1</span> Information of a Categorical Model</a></li>
+<li><a href="#information-of-the-categorical-model" id="toc-information-of-the-categorical-model"><span class="toc-section-number">1.1</span> Information of the Categorical Model</a></li>
 <li><a href="#information-of-joint-introduction" id="toc-information-of-joint-introduction"><span class="toc-section-number">1.2</span> Information of Joint Introduction</a></li>
-<li><a href="#unions-dont-improve-the-model" id="toc-unions-dont-improve-the-model"><span class="toc-section-number">1.3</span> Unions Don’t Improve the Model</a>
+<li><a href="#symbol-re-categorization-doesnt-improve-the-model" id="toc-symbol-re-categorization-doesnt-improve-the-model"><span class="toc-section-number">1.3</span> Symbol Re-categorization Doesn’t Improve the Model</a>
 <ul>
 <li><a href="#demonstration" id="toc-demonstration"><span class="toc-section-number">1.3.1</span> Demonstration</a></li>
 </ul></li>
-<li><a href="#joints-of-unions" id="toc-joints-of-unions"><span class="toc-section-number">1.4</span> Joints of Unions</a></li>
+<li><a href="#joint-types" id="toc-joint-types"><span class="toc-section-number">1.4</span> Joint Types</a></li>
 </ul></li>
 <li><a href="#overview" id="toc-overview"><span class="toc-section-number">2</span> Overview</a></li>
 <li><a href="#extending-the-categorical-model" id="toc-extending-the-categorical-model"><span class="toc-section-number">3</span> Extending the Categorical Model</a>
 <ul>
-<li><a href="#joint-types" id="toc-joint-types"><span class="toc-section-number">3.1</span> Joint Types</a></li>
+<li><a href="#joint-types-1" id="toc-joint-types-1"><span class="toc-section-number">3.1</span> Joint Types</a></li>
 <li><a href="#resolution" id="toc-resolution"><span class="toc-section-number">3.2</span> Resolution</a></li>
 <li><a href="#difference-across-introductions" id="toc-difference-across-introductions"><span class="toc-section-number">3.3</span> Difference Across Introductions</a></li>
 <li><a href="#difference-across-mutations" id="toc-difference-across-mutations"><span class="toc-section-number">3.4</span> Difference Across Mutations</a></li>
 </ul></li>
 </ul>
 </div>
-<h2 data-number="1" id="union-semantics-and-our-model"><span class="header-section-number">1</span> Union Semantics and our Model</h2>
-<p>We work our way up to the model where unions reside by building upon the
-simpler categorical or multiset (superscript <span class="math inline">\(A\)</span> for <em>atomic</em> symbols
-only) and joints-only (superscript <span class="math inline">\(*\)</span> for <em>pairs</em>) models. The order
-presented is therefore</p>
-<p><span class="math display">\[\underbrace{I^A}_{\mathrm{Categorical}}
+<h2 data-number="1" id="definition"><span class="header-section-number">1</span> Definition</h2>
+<p>We work our way up to the model in question by building upon the simpler
+<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Categorical_distribution">categorical</a>
+and joints-only models.</p>
+<p>The order presented is therefore:</p>
+<p><span class="math display">\[\underbrace{I\vphantom{\prod}}_{\mathrm{Categorical}}
 \to
-\underbrace{I^*}_{\mathrm{Joints\ only}}
+\underbrace{I^{(,)}\vphantom{\prod}}_{\mathrm{w/\ Joints}}
 \to
-\underbrace{I}_{\mathrm{Joints\ \&amp;\ Unions}}.\]</span></p>
-<p>A subscript <span class="math inline">\(\{\mathrm{\bf n}, \mathrm{\bf s}, \mathrm{\bf r}\}\)</span> will
-indicate a specific component of the model. A delta (<span class="math inline">\(\Delta I\)</span>) is for
-a difference in information between two successive states of the
-training phase the model.</p>
-<p><em>(Both the categorical and joints-only model is more extensively
-presented in <a href="chunk.html#format-description">the previous post</a>)</em>.</p>
-<h3 data-number="1.1" id="information-of-a-categorical-model"><span class="header-section-number">1.1</span> Information of a Categorical Model</h3>
+\underbrace{I^{\times}\vphantom{\prod}}_{\mathrm{w/\ Joint\ Types}}\]</span></p>
+<p><span class="math display">\[\text{Simpler} \xrightarrow{\hspace{3cm}} \text{More expressive}\]</span></p>
+<p>We use subscripts <span class="math inline">\(\{\mathrm{\bf n}, \mathrm{\bf s}, \mathrm{\bf r}\}\)</span>
+to indicate specific components of the model. A delta (<span class="math inline">\(\Delta I\)</span>) is
+for a difference in information between two successive states of the
+evolution (training) of the model.</p>
+<p><em>(Both precursor models are more thoroughly presented in <a href="chunk.html#format-description">the previous
+post</a>)</em>.</p>
+<h3 data-number="1.1" id="information-of-the-categorical-model"><span class="header-section-number">1.1</span> Information of the Categorical Model</h3>
 <p>Encoding a categorical model of counts
 (<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Multiplicity_(mathematics)">multiplicities</a>)
 <span class="math inline">\(n_0, n_1, ... n_{m-1}\)</span> and instantiating it into a string of symbols
-matching those counts takes information approximately<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> equal to:</p>
-<p><span class="math display">\[I^A ~=~ \underbrace{\log {N + m - 1 \choose m - 1} \vphantom{\prod_{\displaystyle i}}}
+matching those counts takes information equal to:</p>
+<p><span class="math display">\[I ~=~ \underbrace{\log {N + m - 1 \choose m - 1} \vphantom{\prod_{\displaystyle i}}}
 	_{\displaystyle n_0,n_1,\ldots,n_{m-1} \vphantom{\prod}}
 + \underbrace{\log {N \choose n_0,n_1,\ldots,n_{m-1}} \vphantom{\prod_{\displaystyle i}}}
 	_{\displaystyle\mathrm{String\ order} \vphantom{\prod}}\]</span></p>
-<p><span class="math display">\[\text{where } N = \sum_i n_i.\]</span></p>
+<p><span class="math display">\[\text{where } N = \sum_{i=0}^{m-1} n_i.\]</span></p>
 <h3 data-number="1.2" id="information-of-joint-introduction"><span class="header-section-number">1.2</span> Information of Joint Introduction</h3>
 <p>Introducing a new symbol defined as the consecutive occurence of two
 previously defined symbols, implies docking the joint count <span class="math inline">\(n_{01}\)</span>
@@ -174,7 +210,7 @@ symbol.</p>
 <p>Together, the sum of those differences is negative (i.e. reduce total
 information) if the joint count <span class="math inline">\(n_{01}\)</span> is sufficiently larger than
 what is expected by independence.</p>
-<h3 data-number="1.3" id="unions-dont-improve-the-model"><span class="header-section-number">1.3</span> Unions Don’t Improve the Model</h3>
+<h3 data-number="1.3" id="symbol-re-categorization-doesnt-improve-the-model"><span class="header-section-number">1.3</span> Symbol Re-categorization Doesn’t Improve the Model</h3>
 <p>Mirroring the logic of joint introduction unto unions—like updating a
 categorical distribution by re-classifying symbols, then adding the
 appropriate codes to resolve the ambiguity inside those unions—always
@@ -232,7 +268,7 @@ take to specify which one of the <span class="math inline">\(m\)</span> symbols 
 under hierarchical decompositions which, for our application, indicates
 that categories by themselves don’t offer value regarding the
 compression of the data.</p>
-<h3 data-number="1.4" id="joints-of-unions"><span class="header-section-number">1.4</span> Joints of Unions</h3>
+<h3 data-number="1.4" id="joint-types"><span class="header-section-number">1.4</span> Joint Types</h3>
 <p>The way to make unions do work for us is to put them into joints.
 <!-- Categorization is only useful in the context of chunking. --></p>
 <p>Where the naive union appreared as clusters of symbols in the alphabet:</p>
@@ -312,7 +348,7 @@ I^*(m,{\bf n})
 <p>the <span class="math inline">\(\mathrm{Rules}\)</span> term is replaced with one defining the joint types
 (<span class="math inline">\(\mathrm{Types}\)</span>) and a new term that counts the information required
 to resolve each type back into joints is added (<span class="math inline">\(\mathrm{Resolution}\)</span>).</p>
-<h3 data-number="3.1" id="joint-types"><span class="header-section-number">3.1</span> Joint Types</h3>
+<h3 data-number="3.1" id="joint-types-1"><span class="header-section-number">3.1</span> Joint Types</h3>
 <p>For introducing individual joints in the previous logic (one left
 symbol, one right symbol), two indexes, each with information <span class="math inline">\(\log(m)\)</span>,
 were sufficient to specify a construction rule, where <span class="math inline">\(m\)</span> is the number
@@ -327,7 +363,7 @@ of symbols before the introduction.</p>
 <p>To encode a joint type inductively, each symbol defined so far needs to
 be potentially included or excluded, twice (once for each side), pushing
 the information per introduction from <span class="math inline">\(2\log(m)\)</span> to <span class="math inline">\(2m\)</span>.</p>
-<p>Still assuming 256 atomic symbols, we get a total</p>
+<p>Still assuming 256 starting atomic symbols, we get a total</p>
 <p><span class="math display">\[\begin{align}
 I_{\bf t}(m)
 &amp;= 2 \cdot 256 + 2 \cdot 257 + \ldots + 2 \cdot (m - 1) \\[5pt]
@@ -478,14 +514,6 @@ mutations) and advance the state of the type to be introduced in
 alternating phases of evaluation and selection
 (i.e. <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Expectation%E2%80%93maximization_algorithm">expectation-maximization</a>)
 until the minimum is reached.</p>
-<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
-<hr />
-<ol>
-<li id="fn1"><p>Ignoring the encoding of hyperparameters: number of defined joints
-<span class="math inline">\(m\)</span> and length of string (sum of counts) <span class="math inline">\(N\)</span>. Previous post has full
-formulas.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-</ol>
-</section>
   </section>
   <footer>
     <a href="./">Return</a>

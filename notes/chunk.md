@@ -176,7 +176,7 @@ $$\left(\!\!\!{m \choose N}\!\!\!\right) = {m+N-1 \choose N} = \frac{(m+N-1)!}{N
 
 or equivalently, using
 [stars-and-bars](https://en.wikipedia.org/wiki/Stars_and_bars_(combinatorics))
-(a permutation of $N$ stars and $m-1$ bars, giving the [binomial
+(a permutation of $N$ stars and $m-1$ bars) giving the [binomial
 coefficient](https://en.wikipedia.org/wiki/Binomial_coefficient):
 
 $${N + m - 1 \choose m - 1} = \frac{(N+m-1)!}{N!\,(m-1)!}.$$

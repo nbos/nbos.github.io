@@ -1,68 +1,77 @@
 ---
 title: "Chunking with Types"
 author: Nathaniel Bos
-date: 2026-11-30
+date: 2026-12-05
 summary: (Draft)
 ---
 
-In a [previous post](chunk.html), we showed that inductively growing a
-simple
+In a [previous post](chunk.html), we showed that extending a simple
 [categorical](https://en.wikipedia.org/wiki/Categorical_distribution)
-text model using a greedy policy of maximal compression lead to a
-meaningful-looking
-[constructions](https://en.wikipedia.org/wiki/Chunking_(psychology))
-from the training data.
+text model by inductively introducing the count of co-occurrences of
+pairs of symbols could lead to meaningful-looking
+[constructions](https://en.wikipedia.org/wiki/Chunking_(psychology)) and
+effective compression---in a way similar to
+[Re-Pair](https://en.wikipedia.org/wiki/Re-Pair).
 
-To bring the model closer to being capable of generating some kind of
-[grammar](https://en.wikipedia.org/wiki/Formal_grammar) by itself, [as
-humans do](https://en.wikipedia.org/wiki/Language_acquisition), we
-[complete the logic](https://en.wikipedia.org/wiki/Algebraic_data_type)
-with the dual of chunking:
+Here, we complete the logic of the model with the dual operation of
+construction,
 [categorization](https://en.wikipedia.org/wiki/Cognitive_categorization).
 
-While chunking was formalized as *joint* symbols---a concatenation of
-consecutive symbols---categories are formalized as [sets of possible
-symbols](https://en.wikipedia.org/wiki/Enumerated_type) we refer to as
-*unions*.
+<style>
+  .table-wrap th {
+    padding-block: 1.5rem;
+  }
+</style>
+::: {.table-wrap}
+| [Boolean](https://en.wikipedia.org/wiki/Boolean_algebra)                   | [Type Theory](https://en.wikipedia.org/wiki/Type_theory)   | [Grammar Rule](https://en.wikipedia.org/wiki/Chomsky_normal_form) | Cognitive                                                                                         |
+|----------------------------------------------------------------------------|------------------------------------------------------------|-------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
+| [Conjunction](https://en.wikipedia.org/wiki/Logical_conjunction) ($\land$) | [Product Type](https://en.wikipedia.org/wiki/Product_type) | $$A \to BC$$                                                      | [Chunking](https://en.wikipedia.org/wiki/Chunking_(psychology))<br>(whole from parts)             |
+| [Disjunction](https://en.wikipedia.org/wiki/Logical_disjunction) ($\lor$)  | [Sum Type](https://en.wikipedia.org/wiki/Tagged_union)     | $$A \to a$$                                                       | [Categorization](https://en.wikipedia.org/wiki/Cognitive_categorization)<br>(instances of a type) |
+:::
 
-## Union Semantics and our Model
+While chunking was formalized as the recording of symbol co-occurrences
+(re-introduced as *joint*-symbols), categorization intuitively
+corresponds to [sets of possible
+symbols](https://en.wikipedia.org/wiki/Enumerated_type), or a
+[type](https://en.wikipedia.org/wiki/Typology) of symbol.
 
-We work our way up to the model where unions reside by building upon the
-simpler categorical or multiset (superscript $A$ for *atomic* symbols
-only) and joints-only (superscript $*$ for *pairs*) models. The order
-presented is therefore
+## Definition
 
-$$\underbrace{I^A}_{\mathrm{Categorical}}
+We work our way up to the model in question by building upon the simpler
+[categorical](https://en.wikipedia.org/wiki/Categorical_distribution)
+and joints-only models.
+
+The order presented is therefore:
+
+$$\underbrace{I\vphantom{\prod}}_{\mathrm{Categorical}}
 \to
-\underbrace{I^*}_{\mathrm{Joints\ only}}
+\underbrace{I^{(,)}\vphantom{\prod}}_{\mathrm{w/\ Joints}}
 \to
-\underbrace{I}_{\mathrm{Joints\ \&\ Unions}}.$$
+\underbrace{I^{\times}\vphantom{\prod}}_{\mathrm{w/\ Joint\ Types}}$$
 
-A subscript $\{\mathrm{\bf n}, \mathrm{\bf s}, \mathrm{\bf r}\}$ will
-indicate a specific component of the model. A delta ($\Delta I$) is for
-a difference in information between two successive states of the
-training phase the model.
+$$\text{Simpler} \xrightarrow{\hspace{3cm}} \text{More expressive}$$
 
-*(Both the categorical and joints-only model is more extensively
-presented in [the previous post](chunk.html#format-description))*.
+We use subscripts $\{\mathrm{\bf n}, \mathrm{\bf s}, \mathrm{\bf r}\}$
+to indicate specific components of the model. A delta ($\Delta I$) is
+for a difference in information between two successive states of the
+evolution (training) of the model.
 
-### Information of a Categorical Model
+*(Both precursor models are more thoroughly presented in [the previous
+post](chunk.html#format-description))*.
+
+### Information of the Categorical Model
 
 Encoding a categorical model of counts
 ([multiplicities](https://en.wikipedia.org/wiki/Multiplicity_(mathematics)))
 $n_0, n_1, ... n_{m-1}$ and instantiating it into a string of symbols
-matching those counts takes information approximately[^1] equal to:
+matching those counts takes information equal to:
 
-[^1]: Ignoring the encoding of hyperparameters: number of defined joints
-	$m$ and length of string (sum of counts) $N$. Previous post has full
-	formulas.
-
-$$I^A ~=~ \underbrace{\log {N + m - 1 \choose m - 1} \vphantom{\prod_{\displaystyle i}}}
+$$I ~=~ \underbrace{\log {N + m - 1 \choose m - 1} \vphantom{\prod_{\displaystyle i}}}
 	_{\displaystyle n_0,n_1,\ldots,n_{m-1} \vphantom{\prod}}
 + \underbrace{\log {N \choose n_0,n_1,\ldots,n_{m-1}} \vphantom{\prod_{\displaystyle i}}}
 	_{\displaystyle\mathrm{String\ order} \vphantom{\prod}}$$
 
-$$\text{where } N = \sum_i n_i.$$
+$$\text{where } N = \sum_{i=0}^{m-1} n_i.$$
 
 ### Information of Joint Introduction
 
@@ -109,7 +118,7 @@ Together, the sum of those differences is negative (i.e. reduce total
 information) if the joint count $n_{01}$ is sufficiently larger than
 what is expected by independence.
 
-### Unions Don't Improve the Model
+### Symbol Re-categorization Doesn't Improve the Model
 
 Mirroring the logic of joint introduction unto unions---like updating a
 categorical distribution by re-classifying symbols, then adding the
@@ -186,7 +195,7 @@ under hierarchical decompositions which, for our application, indicates
 that categories by themselves don't offer value regarding the
 compression of the data.
 
-### Joints of Unions
+### Joint Types
 
 The way to make unions do work for us is to put them into joints.
 <!-- Categorization is only useful in the context of chunking. -->
@@ -309,7 +318,7 @@ To encode a joint type inductively, each symbol defined so far needs to
 be potentially included or excluded, twice (once for each side), pushing
 the information per introduction from $2\log(m)$ to $2m$.
 
-Still assuming 256 atomic symbols, we get a total
+Still assuming 256 starting atomic symbols, we get a total
 
 $$\begin{align}
 I_{\bf t}(m)
