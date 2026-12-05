@@ -37,116 +37,167 @@ symbols](https://en.wikipedia.org/wiki/Enumerated_type), or a
 
 ## Definition
 
-We work our way up to the model in question by building upon the simpler
-[categorical](https://en.wikipedia.org/wiki/Categorical_distribution)
-and joints-only models.
+We work our way backward from the concrete instantiation of the string
+towards the abstractions of the model, appending terms into a sum of
+total information content.
 
-The order presented is therefore:
+### Permutation Length
 
-$$\underbrace{I\vphantom{\prod}}_{\mathrm{Categorical}}
-\to
-\underbrace{I^{(,)}\vphantom{\prod}}_{\mathrm{w/\ Joints}}
-\to
-\underbrace{I^{\times}\vphantom{\prod}}_{\mathrm{w/\ Joint\ Types}}$$
+If the
+[multiplicities](https://en.wikipedia.org/wiki/Multiplicity_(mathematics))
+$\mathrm{\bf n}$ (henceforth *counts*) containing individual counts
+$n_0, n_1, ... n_{m-1}$ of a set of symbols is known, e.g.
 
-$$\text{Simpler} \xrightarrow{\hspace{3cm}} \text{More expressive}$$
+![](res/chunk/figs/counts-fig.svg)
 
-We use subscripts $\{\mathrm{\bf n}, \mathrm{\bf s}, \mathrm{\bf r}\}$
-to indicate specific components of the model. A delta ($\Delta I$) is
-for a difference in information between two successive states of the
-evolution (training) of the model.
+then a [multiset
+permutation](https://en.wikipedia.org/wiki/Permutation#Permutations_of_multisets)
+$\pi \in \mathcal{P}$ can resolve this vector of counts into an
+individual string.
 
-*(Both precursor models are more thoroughly presented in [the previous
-post](chunk.html#format-description))*.
+![](res/chunk/figs/permutation.svg)
 
-### Information of the Categorical Model
+The size of the set of permutations $\mathcal{P}$ (its
+[variety](https://en.wikipedia.org/wiki/Variety_(cybernetics))) is given
+by the [multinomial
+coefficient](https://en.wikipedia.org/wiki/Multinomial_theorem#Multinomial_coefficients)
 
-Encoding a categorical model of counts
-([multiplicities](https://en.wikipedia.org/wiki/Multiplicity_(mathematics)))
-$n_0, n_1, ... n_{m-1}$ and instantiating it into a string of symbols
-matching those counts takes information equal to:
+$$V(\mathcal{P}) = {N \choose n_0,n_1,\ldots,n_{m-1}}.$$
 
-$$I ~=~ \underbrace{\log {N + m - 1 \choose m - 1} \vphantom{\prod_{\displaystyle i}}}
-	_{\displaystyle n_0,n_1,\ldots,n_{m-1} \vphantom{\prod}}
-+ \underbrace{\log {N \choose n_0,n_1,\ldots,n_{m-1}} \vphantom{\prod_{\displaystyle i}}}
-	_{\displaystyle\mathrm{String\ order} \vphantom{\prod}}$$
-
-$$\text{where } N = \sum_{i=0}^{m-1} n_i.$$
-
-### Information of Joint Introduction
-
-Introducing a new symbol defined as the consecutive occurence of two
-previously defined symbols, implies docking the joint count $n_{01}$
-from individual symbol counts $n_0$ and $n_1$ and appending count
-$n_{01}$ as a new "individual" count [resulting
-in](chunk.html#loss-function) an increase in the description length of
-the counts vector:
+The information content of one among an equiprobable set of those is
+simply
 
 $$\begin{align}
-\Delta I^*_{\mathrm{\bf n}}
-&~=~ I^{*\prime}_{\mathrm{\bf n}} - I^*_{\mathrm{\bf n}}\\[5pt]
-&~=~ \log {N + m - n_{01} \choose m} - \log {N + m - 1 \choose m - 1}\\[5pt]
-&~=~ \log \left(\frac{(N + m - n_{01})!\,N!}
-	{m\,(N + m - 1)!\,(N - n_{01})!}\right) \\[5pt]
+I(\pi) &= \log(V(\mathcal{P}))\\
+	&= \underbrace{\log{N \choose n_0,n_1,\ldots,n_{m-1}}\rule[-3ex]{0pt}{0pt}}
+		_{\displaystyle\mathrm{len}(\pi)\rule{0pt}{2.5ex}}
 \end{align}$$
 
-and a decrease in the length of the encoding of the string (as a
-[permutation](https://en.wikipedia.org/wiki/Permutation#Permutations_of_multisets)):
+where $$N = \sum_{i=0}^{m-1} n_i.$$
+
+### Count-Vector Length
+
+If the number of symbols in the alphabet $m$ and the number of symbols
+in the string $N$ are known, then a specific counts vector $\mathrm{\bf
+n} \in \mathcal{N}$ is one among
+
+$$V(\mathcal{N}(N,m)) = {N + m - 1 \choose m - 1}$$
+
+as given by the so-called
+[stars-and-bars](https://en.wikipedia.org/wiki/Stars_and_bars_(combinatorics))
+method, giving a [binomial
+coefficient](https://en.wikipedia.org/wiki/Binomial_coefficient) for the
+number of [combinations](https://en.wikipedia.org/wiki/Combination) of
+$N$ elements $\star$ and $m-1$ separating bars $|$, e.g.
+
+$$\star
+\hspace{0.5em} | \hspace{0.5em} \star \star \star
+\hspace{0.5em} | \hspace{0.5em} \star \star
+\hspace{0.5em} | \hspace{0.5em} \star$$
+
+which is also sometimes called the [multiset
+coefficient](https://en.wikipedia.org/wiki/Combination#Number_of_combinations_with_repetition):
 
 $$\begin{align}
-\Delta I^*_\mathrm{\bf s}
-&~=~ I^{*\prime}_\mathrm{\bf s} - I^*_\mathrm{\bf s} \\[5pt]
-&~=~ \log {N - n_{01} \choose n_0 - n_{01}, n_1 - n_{01},\ldots,n_{m-1}, n_{01}}
-	- \log {N \choose n_0,n_1,\ldots,n_{m-1}}\\[5pt]
-&~=~ \log \left( \frac{(N - n_{01})!\,n_0!}{N!\,n_{01}!} \right) + \begin{cases}
-	\log \left(\frac{\displaystyle 1}{\displaystyle (n_0 - 2n_{01})!} \right)
-	& \text{when } s_0 = s_1 \\
-	\log \left(\frac{\displaystyle n_1!}
-	{\displaystyle (n_0 - n_{01})!\,(n_1 - n_{01})!} \right)
-	& \text{when } s_0 \neq s_1
-	\end{cases}
+\left(\!\!\!{m \choose N}\!\!\!\right) &= {m+N-1 \choose N}\\
+	&= \frac{(m+N-1)!}{N!\,(m-1)!}\\
+	&= {N + m - 1 \choose m - 1}.
 \end{align}$$
 
-as well as a flat cost
+This brings us to information
 
-$$\Delta I^*_\mathrm{\bf r} = 2\log m$$
+$$\begin{align}
+I(\mathrm{\bf n},\pi)
+&= \underbrace{\log{N + m - 1 \choose m - 1}\rule[-3ex]{0pt}{0pt}}
+	_{\displaystyle\mathrm{len}(\mathrm{\bf n})\rule{0pt}{2.5ex}}
++ \underbrace{\log{N \choose n_0,n_1,\ldots,n_{m-1}}\rule[-3ex]{0pt}{0pt}}
+	_{\displaystyle\mathrm{len}(\pi)\rule{0pt}{2.5ex}}.
+\end{align}$$
 
-required to specify which two previously defined symbols make this joint
-symbol.
+### Construction-Rules Length
 
-Together, the sum of those differences is negative (i.e. reduce total
-information) if the joint count $n_{01}$ is sufficiently larger than
-what is expected by independence.
+In keeping with the format in the [previous
+post](chunk.html#format-description), if we started with a set of $m_0$
+atomic symbols, then $m - m_0$ symbols are called *joint*-symbols and
+identified in the string at consecutive occurences of a pair of
+previously defined symbols.
+
+The first of those rules being one among
+
+$$r_{m_0} \in S_{m_0} \times S_{m_0}$$
+$$V(S_{m_0} \times S_{m_0}) = (m_0)^2$$
+
+possible pairs, where
+
+$$|S_{m_0}| = m_0,$$
+
+the space of total set of rules $\mathrm{\bf r} = r_{m_0},r_{m_0+1},\ldots,r_{m-1}$ is a product
+
+$$\begin{align}
+V(\mathrm{\bf r}) &= (m_0)^2 \cdot (m_0 + 1)^2 \cdot (m_0 + 2)^2 \cdots\\
+&= \prod_{i=m_0}^{m-1} i^2\\
+&= \left(\frac{(m-1)!}{(m_0 - 1)!}\right)^2
+\end{align}$$
+
+which is information
+
+$$\begin{align}
+I(\mathrm{\bf r}) &= \log \left[\left(\frac{(m-1)!}{(m_0 - 1)!}\right)^2\right]\\
+&= 2\log \left(\frac{(m-1)!}{(m_0 - 1)!}\right).
+\end{align}$$
+
+This brings us to
+
+$$\begin{align}
+I(\mathrm{\bf r},\mathrm{\bf n},\pi)
+&= \underbrace{2\log\left(\frac{(m-1)!}{(m_0 - 1)!}\right)\rule[-3ex]{0pt}{0pt}}
+	_{\displaystyle\mathrm{len}(\mathrm{\bf r})\rule{0pt}{2.5ex}}\\[5pt]
+&+ \underbrace{\log{N + m - 1 \choose m - 1}\rule[-3ex]{0pt}{0pt}}
+	_{\displaystyle\mathrm{len}(\mathrm{\bf n})\rule{0pt}{2.5ex}}
++ \underbrace{\log{N \choose n_0,n_1,\ldots,n_{m-1}}\rule[-3ex]{0pt}{0pt}}
+	_{\displaystyle\mathrm{len}(\pi)\rule{0pt}{2.5ex}}
+\end{align}$$
+
+which makes a complete encoding scheme of known length, assuming codes
+for parameters $N$ and $m$ (and perhaps $m_0$ depending on the
+implementation) are prepended, taking at most $O(\log n)$ bits for truly
+[universal prefix
+codes](https://en.wikipedia.org/wiki/Universal_code_(data_compression)).
+
+[It was shown](chunk.html#results) that simply adding the rule that
+minimized this function lead to minimization of total code
+length---i.e. compression---effectively replicating the
+[Re-Pair](https://en.wikipedia.org/wiki/Re-Pair) compression scheme.
+
+We will now show that introducing categories or types of symbols
+independently, and mirroring the construction of symbols is vacuous,
+motivating a synthesis of both operations into *joint* types.
 
 ### Symbol Re-categorization Doesn't Improve the Model
 
-Mirroring the logic of joint introduction unto unions---like updating a
-categorical distribution by re-classifying symbols, then adding the
-appropriate codes to resolve the ambiguity inside those unions---always
-has an *insignificant* effect on the total code length.
-
-This is similar to the way permutations (and their
+Similarly to the way permutations (and their
 [coefficients](https://en.wikipedia.org/wiki/Multinomial_theorem#Multinomial_coefficients))
-compose, and how a re-arrangements of layers has no effect on the final
-variety.
+compose, mutating a categorical distribution by re-classifying symbols
+always has an *insignificant* effect on the total code length once the
+appropriate codes to resolve the introduced ambiguity are added.
 
 #### Demonstration
 
-Say, for whichever reason, we place $\ell$ symbols under a union
-$S_{0\ell} = \{s_0,s_1,...,s_{\ell-1}\}$ with a cumulative count
-$n_{0\ell}$ where
+Say, for whichever reason, we place $\ell$ symbols under a [union
+type](https://en.wikipedia.org/wiki/Union_type)-like construction $U =
+\{s_0,s_1,...,s_{\ell-1}\}$ with a cumulative count
 
-$$n_{0\ell} = \sum_{i=0}^{\ell-1}n_i~~,$$
+$$n_U = \sum_{i=0}^{\ell-1}n_i,$$
 
 moving their counts to a secondary counts vector produces a combined
 description length:
 
 $$\begin{align}
-I^*_{\mathrm{\bf n}}
-&= \log {N - n_{0\ell} + m - \ell - 1 \choose m - \ell - 1}
-	+ \log {n_{0\ell} + \ell - 1 \choose \ell - 1}\\[5pt]
-&= \log \left( {N - n_{0\ell} + m - \ell - 1 \choose m - \ell - 1}
-	{n_{0\ell} + \ell - 1 \choose \ell - 1} \right).
+I(\mathrm{\bf n})
+&= \log {N - n_U + m - \ell - 1 \choose m - \ell - 1}
+	+ \log {n_U + \ell - 1 \choose \ell - 1}\\[5pt]
+&= \log \left[ {N - n_U + m - \ell - 1 \choose m - \ell - 1}
+	{n_U + \ell - 1 \choose \ell - 1} \right].
 \end{align}$$
 
 Similarly, removing those counts from the encoding of the permutation
@@ -154,11 +205,11 @@ and adding them to a disambiguating permutation separates the
 coefficient:
 
 $$\begin{align}
-I^*_{\mathrm{\bf s}}
-&= \log {N - n_{0\ell}\choose n_\ell,n_{\ell+1},\ldots,n_{m-1}}
-	+ \log {n_{0\ell}\choose n_0,n_1,\ldots,n_{\ell-1}} \\[5pt]
-&= \log \left( {N - n_{0\ell}\choose n_\ell,n_{\ell+1},\ldots,n_{m-1}}
-	{n_{0\ell}\choose n_0,n_1,\ldots,n_{\ell-1}} \right),
+I(\mathrm{\bf s})
+&= \log {N - n_U\choose n_\ell,n_{\ell+1},\ldots,n_{m-1}}
+	+ \log {n_U\choose n_0,n_1,\ldots,n_{\ell-1}} \\[5pt]
+&= \log \left[ {N - n_U\choose n_\ell,n_{\ell+1},\ldots,n_{m-1}}
+	{n_U\choose n_0,n_1,\ldots,n_{\ell-1}} \right],
 \end{align}$$
 
 which, by [Vandermonde's
@@ -166,46 +217,40 @@ identity](https://en.wikipedia.org/wiki/Vandermonde%27s_identity)
 
 $${m+n \choose r}=\sum _{k=0}^{r}{m \choose k}{n \choose r-k},$$
 
-are approximately equal to the initial code length.
-
-Respectively,
+are approximately equal to the initial code length. Respectively,
 
 $$\begin{align}
-I^*_{\mathrm{\bf n}}
-&= \log \left( {N - n_{0\ell} + m - \ell - 1 \choose m - \ell - 1}
-	{n_{0\ell} + \ell - 1 \choose \ell - 1} \right)\\[5pt]
+I(\mathrm{\bf n})
+&= \log \left[ {N - n_U + m - \ell - 1 \choose m - \ell - 1}
+	{n_U + \ell - 1 \choose \ell - 1} \right]\\[5pt]
 &= \log {N+m \choose m},
 \end{align}$$
 
 and
 
 $$\begin{align}
-I^*_{\mathrm{\bf s}}
-&= \log \left( {N - n_{0\ell}\choose n_\ell,n_{\ell+1},\ldots,n_{m-1}}
-	{n_{0\ell}\choose n_0,n_1,\ldots,n_{\ell-1}} \right)\\[5pt]
-&= \log {N \choose n_0,n_1,\ldots,n_{m-1}},
+I(\mathrm{\bf s})
+&= \log \left[ {N - n_U\choose n_\ell,n_{\ell+1},\ldots,n_{m-1}}
+	{n_U\choose n_0,n_1,\ldots,n_{\ell-1}} \right]\\[5pt]
+&= \log {N \choose n_0,n_1,\ldots,n_{m-1}}.
 \end{align}$$
-
-match the initial code lengths once an additional $O(\log m)$ is
-accounted for which happens to correspond to the length a code would
-take to specify which one of the $m$ symbols is a now a union.
 
 The bottom line is that in combinatorics, permutations are constant
 under hierarchical decompositions which, for our application, indicates
-that categories by themselves don't offer value regarding the
-compression of the data.
+that unions wouldn't pay off their added cost, at least by themselves.
 
 ### Joint Types
 
-The way to make unions do work for us is to put them into joints.
+The way to make unions work for us is to put them into joints.
 <!-- Categorization is only useful in the context of chunking. -->
 
-Where the naive union appreared as clusters of symbols in the alphabet:
+Where the naive union appreared as a type or class of symbols in the
+alphabet:
 
 ![](res/types/figs/subset.svg)
 
-we instead look for clusters in pairs---a "joint-of-unions"---such that
-they have a relatively high number of joints between them.
+we instead look for such classes in pairs---a "joint-of-unions"---such
+that they have a relatively high number of joints between them.
 
 As a [graph](https://en.wikipedia.org/wiki/Graph_theory), the set of
 joint occurrences of symbols in a string form edges in a [bipartite
@@ -216,7 +261,7 @@ connectivity.
 ![](res/types/figs/bipartite-joint.svg)
 
 Logically, this is a [type](https://en.wikipedia.org/wiki/Type_theory)
-of joint. Specifically, this is simply a [product
+for joint symbols. Specifically, this is simply a [product
 type](https://en.wikipedia.org/wiki/Product_type) containing the set of
 joints corresponding to the [Cartesian
 product](https://en.wikipedia.org/wiki/Cartesian_product) of the left
@@ -237,37 +282,29 @@ correlations, and possibly merging and/or organizing them in a
 hierarchy, leading to what could be seen as the reason for a type
 structure, or ontology.
 
-<!-- This is another way (together with [the sparsity of a -->
-<!-- dictionary](chunk.html#inductive-constructions)) that we overcome the -->
-<!-- traditional limitations of the [$n$-gram -->
-<!-- model](https://en.wikipedia.org/wiki/Word_n-gram_language_model) -->
-<!-- regarding exponentially large datasets required to support words of -->
-<!-- increasing size. -->
-
 ## Overview
 
 Unlike the enumeration of all joints which is a $O(n^2)$ operation, the
 enumeration of [all pairs of subsets of two
 sets](https://en.wikipedia.org/wiki/Power_set) is exponential at
-$O(2^{2n})$ and computationally infeasible for all but very small
+$O(2^n)$ and computationally unreachable for all but very small
 alphabets.
 
 We therefore skip the description of an exact greedy algorithm and
-instead call upon classical optimization techniques like [hill
-climbing](https://en.wikipedia.org/wiki/Hill_climbing) or
-[EM](https://en.wikipedia.org/wiki/Expectation%E2%80%93maximization_algorithm),
-with a fixed number of random initializations to produce clusters in a
-top-down fashion.
+instead rely on [hill
+climbing](https://en.wikipedia.org/wiki/Hill_climbing) with a fixed
+number of random initializations to produce good-enough joint types.
 
-Hill-climbing consists in:
+Hill-climbing consists of:
 
-1) generating random types (expounded on in a [separate
+1) generating a random type (details moved to a [separate
 note](tight.html)), and
 
-2) mutating those types greedily until (local) maxima are reached.
+2) mutating those types greedily until a local maximum (minimum code
+length) is reached.
 
-The following section tackles the scoring of joint types, and thus of
-transitions/mutations.
+The following section tackles the scoring of joint types, and
+transitions/mutations between them.
 
 ## Extending the Categorical Model
 
