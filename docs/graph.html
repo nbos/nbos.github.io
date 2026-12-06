@@ -158,10 +158,10 @@ individual symbol counts <span class="math inline">\(n_0\)</span> and <span clas
 over the string and only require <span class="math inline">\(O(n_{01})\)</span> updates per introduction.</p>
 <p>When <span class="math inline">\(s_0 \neq s_1\)</span>, all encountered joints count towards the joint
 count:</p>
-<p><img src="res/types/figs/joints-neq.svg" /></p>
+<p><img src="res/graph/figs/joints-neq.svg" /></p>
 <p>but when <span class="math inline">\(s_0 = s_1\)</span>, there is the subtlety that consecutive occurrences
 of the joint overlap:</p>
-<p><img src="res/types/figs/joints-eq.svg" /></p>
+<p><img src="res/graph/figs/joints-eq.svg" /></p>
 <p>and every other pair must be skipped and not contribute towards the
 joint count <span class="math inline">\(n_{01}\)</span>. This is easily managed by keeping track of parity
 when encountering spans of identical symbols while scanning the string
@@ -182,10 +182,10 @@ differences in <span class="math inline">\(\Delta{\bf n}\)</span> produced by ea
 each mutation application.</p>
 <p>This becomes problematic when chains or arbitrary length of overlapping
 joints</p>
-<p><img src="res/types/figs/joints-eq.svg" /></p>
+<p><img src="res/graph/figs/joints-eq.svg" /></p>
 <p>can have their parity flipped by the introduction of a new symbol in the
 left union</p>
-<p><img src="res/types/figs/joints-mut.svg" /></p>
+<p><img src="res/graph/figs/joints-mut.svg" /></p>
 <p>producing a cascading effect in the structure of construction,
 ultimately only incrementing or decrementing the individual count of the
 last symbol in the chain.</p>
@@ -206,21 +206,21 @@ appropriate.</p>
 <p>While a multiset permutation model can be simplified by reducing the
 size of the string through the introduction of ever larger
 (non-overlapping) chunks,</p>
-<p><img src="res/types/figs/joints-neq.svg" /></p>
+<p><img src="res/graph/figs/joints-neq.svg" /></p>
 <p>we would be saved from micromanaging ever expanding sequences of chunks
 on the working string if we could freely introduce joints that overlap,
 turning individually separable chunks into something more like
 transitions between states.</p>
-<p><img src="res/types/figs/joints-eq.svg" /></p>
+<p><img src="res/graph/figs/joints-eq.svg" /></p>
 <p>Therefore, instead of using a vector of counts:</p>
 <p><img src="res/chunk/figs/counts-fig.svg" /></p>
 <p>that is resolved into a string through the encoding of a permutation:</p>
 <p><img src="res/chunk/figs/permutation.svg" /></p>
 <p>we transition to using a directed
 <strong><a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Multigraph">multigraph</a></strong>:</p>
-<p><img src="res/types/figs/graph-cat.svg" /></p>
+<p><img src="res/graph/figs/graph-cat.svg" /></p>
 <p>that is resolved into a string through the encoding of a <strong>path</strong>:</p>
-<p><img src="res/types/figs/graph-path.svg" /></p>
+<p><img src="res/graph/figs/graph-path.svg" /></p>
 <p><img src="res/chunk/figs/string-fig.svg" /></p>
 <p>For isntance, in this case, the path</p>
 <p><span class="math display">\[\begin{align}
@@ -374,7 +374,7 @@ coefficient:</p>
 ~=~ \frac{N!}{\prod_i n_i!}.\]</span></p>
 <h3 data-number="4.1" id="corrections-on-the-multiset-case"><span class="header-section-number">4.1</span> Corrections on the Multiset Case</h3>
 <p>Inspecting the structure of a Eulerian circuit,</p>
-<p><img src="res/types/figs/graph-path.svg" /></p>
+<p><img src="res/graph/figs/graph-path.svg" /></p>
 <p>it is defined as a circular sequence of edges, while a string is defined
 as a sequence of characters, which here correspond to vertices. For each
 pair of vertices <span class="math inline">\(u\)</span> and <span class="math inline">\(v\)</span>, all edges <span class="math inline">\(u \to v\)</span> and all edges <span class="math inline">\(v \to
@@ -418,8 +418,8 @@ vertex <span class="math inline">\(\varepsilon\)</span>:</p>
 <p>Using a graph instead of a multiset as a parametric model allows us to
 use counts of intersecting joints in the string. Consider the following
 chunking of the example string and corresponding graph.</p>
-<p><img src="res/types/figs/graph-joints.svg" />
-<img src="res/types/figs/string-fig-chunked.svg" /></p>
+<p><img src="res/graph/figs/graph-joints.svg" />
+<img src="res/graph/figs/string-fig-chunked.svg" /></p>
 <p>The path to be encoded becomes</p>
 <p><span class="math display">\[\varepsilon \to \boxed{b} \to \boxed{c} \to \boxed{c} \to \varepsilon \to \boxed{d} \to \varepsilon \to \boxed{a} \to \boxed{b} \to \boxed{b} \to \varepsilon.\]</span></p>
 <p>The degree, adjacency and Laplacian matrices are:</p>

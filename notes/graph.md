@@ -97,12 +97,12 @@ over the string and only require $O(n_{01})$ updates per introduction.
 When $s_0 \neq s_1$, all encountered joints count towards the joint
 count:
 
-![](res/types/figs/joints-neq.svg)
+![](res/graph/figs/joints-neq.svg)
 
 but when $s_0 = s_1$, there is the subtlety that consecutive occurrences
 of the joint overlap:
 
-![](res/types/figs/joints-eq.svg)
+![](res/graph/figs/joints-eq.svg)
 
 and every other pair must be skipped and not contribute towards the
 joint count $n_{01}$. This is easily managed by keeping track of parity
@@ -133,12 +133,12 @@ each mutation application.
 This becomes problematic when chains or arbitrary length of overlapping
 joints
 
-![](res/types/figs/joints-eq.svg)
+![](res/graph/figs/joints-eq.svg)
 
 can have their parity flipped by the introduction of a new symbol in the
 left union
 
-![](res/types/figs/joints-mut.svg)
+![](res/graph/figs/joints-mut.svg)
 
 producing a cascading effect in the structure of construction,
 ultimately only incrementing or decrementing the individual count of the
@@ -166,14 +166,14 @@ While a multiset permutation model can be simplified by reducing the
 size of the string through the introduction of ever larger
 (non-overlapping) chunks,
 
-![](res/types/figs/joints-neq.svg)
+![](res/graph/figs/joints-neq.svg)
 
 we would be saved from micromanaging ever expanding sequences of chunks
 on the working string if we could freely introduce joints that overlap,
 turning individually separable chunks into something more like
 transitions between states.
 
-![](res/types/figs/joints-eq.svg)
+![](res/graph/figs/joints-eq.svg)
 
 Therefore, instead of using a vector of counts:
 
@@ -186,11 +186,11 @@ that is resolved into a string through the encoding of a permutation:
 we transition to using a directed
 **[multigraph](https://en.wikipedia.org/wiki/Multigraph)**:
 
-![](res/types/figs/graph-cat.svg)
+![](res/graph/figs/graph-cat.svg)
 
 that is resolved into a string through the encoding of a **path**:
 
-![](res/types/figs/graph-path.svg)
+![](res/graph/figs/graph-path.svg)
 
 ![](res/chunk/figs/string-fig.svg)
 
@@ -370,7 +370,7 @@ $${N \choose n_0,n_1,\ldots,n_{m-1}}
 
 Inspecting the structure of a Eulerian circuit,
 
-![](res/types/figs/graph-path.svg)
+![](res/graph/figs/graph-path.svg)
 
 it is defined as a circular sequence of edges, while a string is defined
 as a sequence of characters, which here correspond to vertices. For each
@@ -430,8 +430,8 @@ Using a graph instead of a multiset as a parametric model allows us to
 use counts of intersecting joints in the string. Consider the following
 chunking of the example string and corresponding graph.
 
-![](res/types/figs/graph-joints.svg)
-![](res/types/figs/string-fig-chunked.svg)
+![](res/graph/figs/graph-joints.svg)
+![](res/graph/figs/string-fig-chunked.svg)
 
 The path to be encoded becomes
 
