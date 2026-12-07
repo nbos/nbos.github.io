@@ -44,7 +44,7 @@ times from random *joint types*.
 Hence our interest in generating random joint types, given a particular
 set of joints.
 
-## The Problem
+## The Problem of Dangling Symbols
 Although the
 [inclusion/exclusion](https://en.wikipedia.org/wiki/Indicator_function)
 of all available symbols for a right and left union form a simple

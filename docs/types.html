@@ -63,7 +63,7 @@
       <h1>Chunking with Types</h1>
       <article>
   <section class="header">
-    Posted on December  5, 2026
+    Posted on December  7, 2026
     
     by Nathaniel Bos
     
@@ -130,21 +130,14 @@ symbols</a>, or a
 <li><a href="#definition" id="toc-definition"><span class="toc-section-number">1</span> Definition</a>
 <ul>
 <li><a href="#permutation-length" id="toc-permutation-length"><span class="toc-section-number">1.1</span> Permutation Length</a></li>
-<li><a href="#count-vector-length" id="toc-count-vector-length"><span class="toc-section-number">1.2</span> Count-Vector Length</a></li>
-<li><a href="#construction-rules-length" id="toc-construction-rules-length"><span class="toc-section-number">1.3</span> Construction-Rules Length</a></li>
+<li><a href="#count-vector-length" id="toc-count-vector-length"><span class="toc-section-number">1.2</span> Count Vector Length</a></li>
+<li><a href="#construction-rules-length" id="toc-construction-rules-length"><span class="toc-section-number">1.3</span> Construction Rules Length</a></li>
 <li><a href="#symbol-re-categorization-doesnt-improve-the-model" id="toc-symbol-re-categorization-doesnt-improve-the-model"><span class="toc-section-number">1.4</span> Symbol Re-categorization Doesn’t Improve the Model</a>
 <ul>
 <li><a href="#demonstration" id="toc-demonstration"><span class="toc-section-number">1.4.1</span> Demonstration</a></li>
 </ul></li>
 <li><a href="#joint-types" id="toc-joint-types"><span class="toc-section-number">1.5</span> Joint Types</a></li>
-</ul></li>
-<li><a href="#overview" id="toc-overview"><span class="toc-section-number">2</span> Overview</a></li>
-<li><a href="#extending-the-categorical-model" id="toc-extending-the-categorical-model"><span class="toc-section-number">3</span> Extending the Categorical Model</a>
-<ul>
-<li><a href="#joint-types-1" id="toc-joint-types-1"><span class="toc-section-number">3.1</span> Joint Types</a></li>
-<li><a href="#resolution" id="toc-resolution"><span class="toc-section-number">3.2</span> Resolution</a></li>
-<li><a href="#difference-across-introductions" id="toc-difference-across-introductions"><span class="toc-section-number">3.3</span> Difference Across Introductions</a></li>
-<li><a href="#difference-across-mutations" id="toc-difference-across-mutations"><span class="toc-section-number">3.4</span> Difference Across Mutations</a></li>
+<li><a href="#joint-types-length" id="toc-joint-types-length"><span class="toc-section-number">1.6</span> Joint Types Length</a></li>
 </ul></li>
 </ul>
 </div>
@@ -160,26 +153,26 @@ total information content.</p>
 <p><img src="res/chunk/figs/counts-fig.svg" /></p>
 <p>then a <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Permutation#Permutations_of_multisets">multiset
 permutation</a>
-<span class="math inline">\(\pi \in \mathcal{P}\)</span> can resolve this vector of counts into an
+<span class="math inline">\(\pi \in M\!S\!P(\mathrm{\bf n})\)</span> can resolve this vector of counts into an
 individual string.</p>
 <p><img src="res/chunk/figs/permutation.svg" /></p>
-<p>The size of the set of permutations <span class="math inline">\(\mathcal{P}\)</span> (its
+<p>The size of the set of permutations <span class="math inline">\(M\!S\!P(\mathrm{\bf n})\)</span> (its
 <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Variety_(cybernetics)">variety</a>) is given
 by the <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Multinomial_theorem#Multinomial_coefficients">multinomial
 coefficient</a></p>
-<p><span class="math display">\[V(\mathcal{P}) = {N \choose n_0,n_1,\ldots,n_{m-1}}.\]</span></p>
+<p><span class="math display">\[V(M\!S\!P(\mathrm{\bf n})) = {N \choose n_0,n_1,\ldots,n_{m-1}}.\]</span></p>
 <p>The information content of one among an equiprobable set of those is
 simply</p>
 <p><span class="math display">\[\begin{align}
-I(\pi) &amp;= \log(V(\mathcal{P}))\\
-	&amp;= \underbrace{\log{N \choose n_0,n_1,\ldots,n_{m-1}}\rule[-3ex]{0pt}{0pt}}
+I(\pi) &amp;= \log(V(M\!S\!P(\mathrm{\bf n})))\\
+	&amp;= \underbrace{\log\!{N \choose n_0,n_1,\ldots,n_{m-1}}\rule[-3ex]{0pt}{0pt}}
 		_{\displaystyle\mathrm{len}(\pi)\rule{0pt}{2.5ex}}
 \end{align}\]</span></p>
 <p>where <span class="math display">\[N = \sum_{i=0}^{m-1} n_i.\]</span></p>
-<h3 data-number="1.2" id="count-vector-length"><span class="header-section-number">1.2</span> Count-Vector Length</h3>
+<h3 data-number="1.2" id="count-vector-length"><span class="header-section-number">1.2</span> Count Vector Length</h3>
 <p>If the number of symbols in the alphabet <span class="math inline">\(m\)</span> and the number of symbols
 in the string <span class="math inline">\(N\)</span> are known, then a specific counts vector <span class="math inline">\(\mathrm{\bf
-n} \in \mathcal{N}\)</span> is one among</p>
+n} \in \mathcal{N}(N,m)\)</span> is one among</p>
 <p><span class="math display">\[V(\mathcal{N}(N,m)) = {N + m - 1 \choose m - 1}\]</span></p>
 <p>as given by the so-called
 <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Stars_and_bars_(combinatorics)">stars-and-bars</a>
@@ -201,23 +194,25 @@ coefficient</a>:</p>
 <p>This brings us to information</p>
 <p><span class="math display">\[\begin{align}
 I(\mathrm{\bf n},\pi)
-&amp;= \underbrace{\log{N + m - 1 \choose m - 1}\rule[-3ex]{0pt}{0pt}}
+&amp;= \underbrace{\log\!{N + m - 1 \choose m - 1}\rule[-3ex]{0pt}{0pt}}
 	_{\displaystyle\mathrm{len}(\mathrm{\bf n})\rule{0pt}{2.5ex}}
-+ \underbrace{\log{N \choose n_0,n_1,\ldots,n_{m-1}}\rule[-3ex]{0pt}{0pt}}
++ \underbrace{\log\!{N \choose n_0,n_1,\ldots,n_{m-1}}\rule[-3ex]{0pt}{0pt}}
 	_{\displaystyle\mathrm{len}(\pi)\rule{0pt}{2.5ex}}.
 \end{align}\]</span></p>
-<h3 data-number="1.3" id="construction-rules-length"><span class="header-section-number">1.3</span> Construction-Rules Length</h3>
+<h3 data-number="1.3" id="construction-rules-length"><span class="header-section-number">1.3</span> Construction Rules Length</h3>
 <p>In keeping with the format in the <a href="chunk.html#format-description">previous
 post</a>, if we started with a set of <span class="math inline">\(m_0\)</span>
 atomic symbols, then <span class="math inline">\(m - m_0\)</span> symbols are called <em>joint</em>-symbols and
 identified in the string at consecutive occurences of a pair of
 previously defined symbols.</p>
+<p><span class="math display">\[r_i ~~:~~ (s_a,s_b) \mapsto s_i ~~~~\mathrm{where}~~~~ a,b &lt; i\]</span></p>
 <p>The first of those rules being one among</p>
 <p><span class="math display">\[r_{m_0} \in S_{m_0} \times S_{m_0}\]</span>
 <span class="math display">\[V(S_{m_0} \times S_{m_0}) = (m_0)^2\]</span></p>
 <p>possible pairs, where</p>
 <p><span class="math display">\[|S_{m_0}| = m_0,\]</span></p>
-<p>the space of total set of rules <span class="math inline">\(\mathrm{\bf r} = r_{m_0},r_{m_0+1},\ldots,r_{m-1}\)</span> is a product</p>
+<p>the space of total set of rules <span class="math inline">\(\mathrm{\bf r} =
+r_{m_0},r_{m_0+1},\ldots,r_{m-1}\)</span> is a product</p>
 <p><span class="math display">\[\begin{align}
 V(\mathrm{\bf r}) &amp;= (m_0)^2 \cdot (m_0 + 1)^2 \cdot (m_0 + 2)^2 \cdots\\
 &amp;= \prod_{i=m_0}^{m-1} i^2\\
@@ -231,17 +226,17 @@ I(\mathrm{\bf r}) &amp;= \log \left[\left(\frac{(m-1)!}{(m_0 - 1)!}\right)^2\rig
 <p>This brings us to</p>
 <p><span class="math display">\[\begin{align}
 I(\mathrm{\bf r},\mathrm{\bf n},\pi)
-&amp;= \underbrace{2\log\left(\frac{(m-1)!}{(m_0 - 1)!}\right)\rule[-3ex]{0pt}{0pt}}
+&amp;= \underbrace{2\log\!\left(\frac{(m-1)!}{(m_0 - 1)!}\right)\rule[-3ex]{0pt}{0pt}}
 	_{\displaystyle\mathrm{len}(\mathrm{\bf r})\rule{0pt}{2.5ex}}\\[5pt]
-&amp;+ \underbrace{\log{N + m - 1 \choose m - 1}\rule[-3ex]{0pt}{0pt}}
+&amp;+ \underbrace{\log\!{N + m - 1 \choose m - 1}\rule[-3ex]{0pt}{0pt}}
 	_{\displaystyle\mathrm{len}(\mathrm{\bf n})\rule{0pt}{2.5ex}}
-+ \underbrace{\log{N \choose n_0,n_1,\ldots,n_{m-1}}\rule[-3ex]{0pt}{0pt}}
++ \underbrace{\log\!{N \choose n_0,n_1,\ldots,n_{m-1}}\rule[-3ex]{0pt}{0pt}}
 	_{\displaystyle\mathrm{len}(\pi)\rule{0pt}{2.5ex}}
 \end{align}\]</span></p>
 <p>which makes a complete encoding scheme of known length, assuming codes
 for parameters <span class="math inline">\(N\)</span> and <span class="math inline">\(m\)</span> (and perhaps <span class="math inline">\(m_0\)</span> depending on the
-implementation) are prepended, taking at most <span class="math inline">\(O(\log n)\)</span> bits for truly
-<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Universal_code_(data_compression)">universal prefix
+implementation) are pre-pended, taking an at most <span class="math inline">\(O(\log n)\)</span> bits for
+truly <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Universal_code_(data_compression)">universal prefix
 codes</a>.</p>
 <p><a href="chunk.html#results">It was shown</a> that simply adding the rule that
 minimized this function lead to minimization of total code
@@ -320,7 +315,7 @@ type</a> containing the set of
 joints corresponding to the <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Cartesian_product">Cartesian
 product</a> of the left
 and right union types:</p>
-<p><span class="math display">\[\frac{s_0 \in A ~~~~ s_1 \in B}{(s_0,s_1) \in A \times B}.\]</span></p>
+<p><span class="math display">\[\frac{s_a \in A ~~~~ s_b \in B}{(s_a,s_b) \in A \times B}.\]</span></p>
 <p>Loosely speaking, the unions still don’t work themselves to reduce the
 size of codes—it’s only that through the introduction of the joint,
 unions will allow joint types to be defined between groups of symbols
@@ -332,7 +327,195 @@ different joint types, the compressor is incentivized to find
 correlations, and possibly merging and/or organizing them in a
 hierarchy, leading to what could be seen as the reason for a type
 structure, or ontology.</p>
-<h2 data-number="2" id="overview"><span class="header-section-number">2</span> Overview</h2>
+<h3 data-number="1.6" id="joint-types-length"><span class="header-section-number">1.6</span> Joint Types Length</h3>
+<p>Going from joint to joint type brings an increase in complexity for the
+encoding of each type, assuming we represent the space equiprobably</p>
+<style>
+  .table-wrap th {
+    padding-block: 1.5rem;
+  }
+</style>
+<div class="table-wrap">
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 39%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Joint rules (<span class="math inline">\(\mathrm{\bf r}\)</span>)</th>
+<th>Joint Types (<span class="math inline">\(\mathrm{\bf t}\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Space</td>
+<td><span class="math display">\[(a,b) : S \times S\]</span></td>
+<td><span class="math display">\[(A,B) : \mathcal{P}(S) \times \mathcal{P}(S)\]</span></td>
+</tr>
+<tr>
+<td>Variety</td>
+<td><span class="math display">\[m^2\]</span></td>
+<td><span class="math display">\[2^{2m}\]</span></td>
+</tr>
+<tr>
+<td>Code length<br>(one)</td>
+<td><span class="math display">\[2\log m\]</span></td>
+<td><span class="math display">\[2m\]</span></td>
+</tr>
+<tr>
+<td>Code length<br>(total)</td>
+<td><span class="math display">\[2\log\!\left(\frac{(m-1)!}{(m_0 - 1)!}\right)\]</span></td>
+<td><span class="math display">\[m(m-1) - m_0(m_0-1)\]</span></td>
+</tr>
+<tr>
+<td>Complexity<br>(total)</td>
+<td><span class="math display">\[O(m\log m)\]</span></td>
+<td><span class="math display">\[O(m^2)\]</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>according to:</p>
+<p><span class="math display">\[\begin{align}
+I({\bf t})
+&amp;= 2m_0 + 2(m_0+1) + \ldots + 2(m - 1) \\[5pt]
+&amp;= 2 \left( \sum_{i=1}^{m-1}i - \sum_{i=1}^{m_0-1}i \right) \\[5pt]
+&amp;= 2 \left( \frac{(m-1)m}{2} - \frac{(m_0-1)m_0}{2} \right) \\[5pt]
+&amp;= \underbrace{m(m-1) - m_0(m_0-1) \vphantom{\prod}}
+	_{\displaystyle\mathrm{len}(\mathrm{\bf t}) \vphantom{\prod}}.
+\end{align}\]</span></p>
+<p>Introducing a <span class="math inline">\(O(m^2)\)</span> term to the length formula being intuitively a
+bad idea, we assume that the size of the subsets will remain small or at
+least constant, as <span class="math inline">\(m\)</span> increases and opt for a size-factored encoding
+(size + <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Combination">combination</a>) which
+is more economical when the number of specified elements (<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Hamming_weight">pop.
+count</a>) is relatively
+low—or relatively high.</p>
+<p><img src="res/types/plots/size-factored.svg" /></p>
+<p>which tends towards the <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Binary_entropy_function">entropy function of the
+Bernoulli</a></p>
+<p><span class="math display">\[H(p) = -p\log p -(1-p)\log(1-p)\]</span></p>
+<p>For an approximately constant subset size <span class="math inline">\(|A_i| \approx |B_i|\)</span> for all
+<span class="math inline">\(i\)</span>, as <span class="math inline">\(m\to\infty\)</span>, the difference between <span class="math inline">\(-p\log p - q\log q\)</span> and
+<span class="math inline">\(m\)</span> becomes asymptotically large as we approach the a “ratio chosen” of
+<span class="math inline">\(0\)</span>.</p>
+<p><span class="math display">\[V_n = \prod_{i=0}^{n-1} \binom{m_0 + \sum_j |A_j||B_j|}{|A_i|}\binom{m_0 + \sum_j |A_j||B_j|}{|B_i|}\]</span></p>
+<style>
+  .table-wrap th {
+    padding-block: 1.5rem;
+  }
+</style>
+<div class="table-wrap">
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 77%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Joint Types<br>(naive)</th>
+<th>Joint Types<br>(size-factored)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code length<br>(one)</td>
+<td><span class="math display">\[2m\]</span></td>
+<td><span class="math display">\[2\log m + \log\!{m \choose \vert A\vert } + \log\!{m \choose \vert B\vert }\]</span></td>
+</tr>
+<tr>
+<td>Code length<br>(total)</td>
+<td><span class="math display">\[m(m-1) - m_0(m_0-1)\]</span></td>
+<td><span class="math display">\[\sum_{i=0}^m \left[ 2\log m_i + \log\!{m_i \choose \vert A_i\vert } ... \right]\]</span> <span class="math display">\[\mathrm{where}\ \ m_i = m_0 + \sum_{j=0}^{i-1} \vert A_j\vert \vert B_j\vert \]</span></td>
+</tr>
+</tbody>
+</table>
+<p>which is still <span class="math inline">\(O(m^2)\)</span>, because degenerate selections <span class="math inline">\(A_i\)</span> and <span class="math inline">\(B_i\)</span></p>
+<p><span class="math display">\[\mathrm{len}(\mathrm{\bf t})
+= \sum_{i=0}^{m-1}\left[ 2\log m_i + \log\!{m_i \choose |A_i|} + \log\!{m_i \choose |B_i|}\right]\rule[-3.5ex]{0pt}{0pt}\]</span></p>
+<p>which brings us to</p>
+<p><span class="math display">\[\begin{align}
+I(\mathrm{\bf t},\mathrm{\bf n},\pi)
+&amp;= \underbrace{\sum_{i=0}^{m-1}\left[ 2\log m_i + \log\!{m_i \choose |A_i|} + \log\!{m_i \choose |B_i|}\right]\rule[-3.5ex]{0pt}{0pt}}
+	_{\displaystyle\mathrm{len}(\mathrm{\bf t})\rule{0pt}{2.5ex}}\\[5pt]
+&amp;+ \underbrace{\log\!{N + m - 1 \choose m - 1}\rule[-3ex]{0pt}{0pt}}
+	_{\displaystyle\mathrm{len}(\mathrm{\bf n})\rule{0pt}{2.5ex}}
++ \underbrace{\log\!{N \choose n_0,n_1,\ldots,n_{m-1}}\rule[-3ex]{0pt}{0pt}}
+	_{\displaystyle\mathrm{len}(\pi)\rule{0pt}{2.5ex}}
+\end{align}\]</span></p>
+<h3 data-number="1.7" id="difference-across-introduction"><span class="header-section-number">1.7</span> Difference Across Introduction</h3>
+<p>At any point in the construction of the model, however, we only consider
+the difference between this length and the one following a potential
+joint type introduction, meaning we look at the delta</p>
+<p><span class="math display">\[\begin{align}\Delta I(\mathrm{\bf t},\mathrm{\bf n},\pi)
+&amp;= I(\mathrm{\bf t}',\mathrm{\bf n}',\pi') - I(\mathrm{\bf t},\mathrm{\bf n},\pi)\\
+&amp;= \Delta I(\mathrm{\bf t}) + \Delta I(\mathrm{\bf n}) + \Delta I(\pi)
+\end{align}\]</span></p>
+<p>where</p>
+<p><span class="math display">\[\begin{align} \Delta I(\pi)
+&amp;= I(\pi') - I(\pi)\\
+&amp;= \log\!{N' \choose n_0',n_1',\ldots,n_{m-1}'} - \log\!{N \choose n_0,n_1,\ldots,n_{m-1}}\\
+&amp;= \log\!\left(\frac{N'!}{N!}\right) + \sum_{i=0}^{m-1}\log\!\left(\frac{n_i!}{n_i'!}\right)
+\end{align}\]</span></p>
+<p>and</p>
+<p><span class="math display">\[\begin{align} \Delta I(\mathrm{\bf n})
+&amp;= I(\mathrm{\bf n}') - I(\mathrm{\bf n})\\
+&amp;= \log\!{N' + m' - 1 \choose m' - 1} - \log\!{N + m - 1 \choose m - 1}\\
+&amp;= \log\!\left(\frac{(N' + m' - 1)!\,(m-1)!}{(N + m - 1)!\,(m'-1)!}\right)
+	+ \log\!\left(\frac{N!}{N'!}\right)
+\end{align}\]</span></p>
+<p>which simplify to</p>
+<p><span class="math display">\[\begin{align} \Delta I(\mathrm{\bf n},\pi)
+&amp;= \log\!\left(\frac{(N' + m' - 1)!\,(m-1)!}{(N + m - 1)!\,(m'-1)!}\right)
+	+ \sum_{i=0}^{m-1}\log\!\left(\frac{n_i!}{n_i'!}\right)\\[5pt]
+&amp;= \log\!\left(\frac{(N - n_m + m + |A||B| - 1)!\,(m-1)!}{(N+m-1)!\,(m+|A||B|-1)!}\right)\\
+&amp;\rule{11.5pt}{0pt}+ \sum_{i=0}^{m-1}\log\!\left(\frac{n_i!}{n_i'!}\right)\\[5pt]
+&amp;= \log\!\left(\frac{(N - n_m + m + |A||B| - 1)!}{\rule{46.5pt}{0pt}(m+|A||B|-1)!}\right)\\
+&amp;\rule{11.5pt}{0pt}+ \log\!\left(\frac{~~~~~~~~(m-1)!}{(N+m-1)!}\right) + \sum_{i=0}^{m-1}\log\!\left(\frac{n_i!}{n_i'!}\right).
+\end{align}\]</span></p>
+<p>Adding the term for the encoding of a new type</p>
+<p><span class="math display">\[\begin{align} \Delta I(\mathrm{\bf t},\mathrm{\bf n},\pi)
+&amp;= 2\log m + \log\!{m \choose |A|} + \log\!{m \choose |B|}\\
+&amp;\rule{11.5pt}{0pt}+ \log\!\left(\frac{(N - n_m + m + |A||B| - 1)!}{\rule{46.5pt}{0pt}(m+|A||B|-1)!}\right)\\
+&amp;\rule{11.5pt}{0pt}+ \log\!\left(\frac{~~~~~~~~(m-1)!}{(N+m-1)!}\right) + \sum_{i=0}^{m-1}\log\!\left(\frac{n_i!}{n_i'!}\right)\\[5pt]
+&amp;= 2\log m + \log\!\left(\frac{(m!)^2}{|A|!\,|B|!\,(m-|A|)!\,(m-|B|)!}\right)\\
+&amp;\rule{11.5pt}{0pt}+ \log\!\left(\frac{(N - n_m + m + |A||B| - 1)!}{\rule{46.5pt}{0pt}(m+|A||B|-1)!}\right)\\
+&amp;\rule{11.5pt}{0pt}+ \log\!\left(\frac{~~~~~~~~(m-1)!}{(N+m-1)!}\right) + \sum_{i=0}^{m-1}\log\!\left(\frac{n_i!}{n_i'!}\right)
+\end{align}\]</span></p>
+<p>which makes the exact loss of a joint type introduction—negatve if the
+introduction improves the model.</p>
+<p>For a simpler function to evaluate a type candidate <span class="math inline">\(A \times B\)</span>, we can
+drop the terms constant given <span class="math inline">\(N\)</span> and <span class="math inline">\(m\)</span>:</p>
+<p><span class="math display">\[\boxed{~\rule[-43pt]{0pt}{92pt}\begin{align}
+\mathcal{L}(A,B)
+&amp;= -\log(|A|!) -\log((m-|A|)!) \\
+&amp;\rule{11.5pt}{0pt}-\log(|B|!)  -\log((m-|B|)!)\\
+&amp;\rule{11.5pt}{0pt}+ \log\!\left(\frac{(N - n_m + m + |A||B| - 1)!}{\rule{46.5pt}{0pt}(m+|A||B|-1)!}\right)\\
+&amp;\rule{11.5pt}{0pt}+ \sum_{i=0}^{m-1}\log\!\left(\frac{n_i!}{n_i'!}\right)
+\end{align}~}\]</span></p>
+<p>By component, we have a loss on the encoding of the type, a function of
+the sizes of unions <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>:</p>
+<p><span class="math display">\[\begin{align}
+\mathcal{L}_\mathrm{\bf t}(|A|,|B|) &amp;= -\log(|A|!) -\log((m-|A|)!) \\
+&amp;\rule{11.5pt}{0pt}-\log(|B|!)  -\log((m-|B|)!),
+\end{align}\]</span></p>
+<p>a loss on the encoding of the count vector, a function of the size the
+unions and the number of joints <span class="math inline">\(n_m\)</span> under the type <span class="math inline">\(A \times B\)</span>:</p>
+<p><span class="math display">\[\mathcal{L}_\mathrm{\bf n}(|A|,|B|,n_m)
+= \log\!\left(\frac{(N - n_m + m + |A||B| - 1)!}
+	               {\rule{46.5pt}{0pt}(m+|A||B|-1)!}\right),\]</span></p>
+<p>and a loss on the encoding of the multiset permutation, a function of
+symbol counts</p>
+<p><span class="math display">\[\mathcal{L}_\pi(\mathrm{\bf n})
+= \sum_{i=0}^{m-1}\log\!\left(\frac{n_i!}{n_i'!}\right),\]</span></p>
+<p>a loop that, in practice, can be limited to only the affected symbol
+counts (those where <span class="math inline">\(n_i' \neq n_i\)</span>), because <span class="math inline">\(\log 1 = 0\)</span>.</p>
+<h2 data-number="2" id="type-evolution"><span class="header-section-number">2</span> Type Evolution</h2>
 <p>Unlike the enumeration of all joints which is a <span class="math inline">\(O(n^2)\)</span> operation, the
 enumeration of <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Power_set">all pairs of subsets of two
 sets</a> is exponential at
@@ -347,199 +530,134 @@ number of random initializations to produce good-enough joint types.</p>
 <li><p>generating a random type (details moved to a <a href="tight.html">separate
 note</a>), and</p></li>
 <li><p>mutating those types greedily until a local maximum (minimum code
-length) is reached.</p></li>
+length) is reached for this introduction.</p></li>
 </ol>
-<p>The following section tackles the scoring of joint types, and
-transitions/mutations between them.</p>
-<h2 data-number="3" id="extending-the-categorical-model"><span class="header-section-number">3</span> Extending the Categorical Model</h2>
-<p>To score different mutations of a given joint type to greedily select
-the best, we express the length of the whole encoding before and after
-the introduction of a joint type and prior and after each possible
-mutation of that joint type.</p>
-<p>Starting from the format used in the joints-only logic (marked with a
-<span class="math inline">\({}^*\)</span>) as a sum of code lengths</p>
+<p>We repeat this hill-climbing procedure, introducing joint types to the
+model, until no introduction is found that reduces the code length.</p>
+<h3 data-number="2.1" id="difference-across-mutation"><span class="header-section-number">2.1</span> Difference Across Mutation</h3>
+<p>To avoid re-computing the loss <span class="math inline">\(\mathcal{L}\)</span> for each candidate
+mutation, we compute the difference in the function between successive
+states of the evolution of a type <span class="math inline">\(A \times B\)</span>.</p>
+<p>We consider a set of atomic mutations, where every symbol out of a union
+may be <span class="math inline">\(\texttt{Add}\)</span>ed to it and every symbol in a union may be
+removed (<span class="math inline">\(\texttt{Del}\)</span>eted) from it. This gives us 4 types of
+mutations:</p>
+<p><span class="math display">\[\mu : \mathrm{\bf Mut} = \begin{cases}
+~\texttt{AddA } s\\
+~\texttt{AddB } s\\
+~\texttt{DelA } s\\
+~\texttt{DelB } s
+\end{cases}\]</span></p>
+<p>Each mutation has the effect of adding or removing from the joint type
+<span class="math inline">\(A \times B\)</span> (a bipartite subgraph) all joints (edges) between the
+affected symbol (a vertex) and any in-symbol (member of the
+union/subset) of the opposite side.</p>
+<p>Graph</p>
+<figure>
+<img src="res/types/figs/bipartite.svg" alt="\mathrm{\bf String} = (S,\mathrm{\bf Jts})" />
+<figcaption aria-hidden="true"><span class="math display">\[\mathrm{\bf String} = (S,\mathrm{\bf Jts})\]</span></figcaption>
+</figure>
+<p>where</p>
+<p><span class="math display">\[\mathrm{\bf Jts} \subseteq S \times S\]</span></p>
+<p>is the set of edges in the graph, or joints (consecutive symbols) in the
+text.</p>
+<p>Since we only consider those atomic mutations, any mutation with no
+affected joint is automatically either an improvement (for vacuous
+<span class="math inline">\(\texttt{Del}\)</span>s) or deterioration (for vacuous <span class="math inline">\(\texttt{Add}\)</span>s). We
+avoid having to consider vacuous <span class="math inline">\(\texttt{Del}\)</span>s by generating “tight”
+graphs (types) at initialization-time, containing no “dangling” symbol
+with no joint in the string, and vacuous <span class="math inline">\(\texttt{Add}\)</span> are never chosen
+on the basis that they cannot improve the code length of the model: they
+increase the complexity of the definition of types, but do not reduce
+the complexity of the encoding of the counts vector or the permutation.</p>
+<p>Since this places out of each of hill climbing any joint without a path
+(in the graph) to the working type, a set of joints which could be
+an arbitrarily large, we also consider—</p>
+<p><span class="math display">\[\mu : \mathrm{\bf Mut} = \begin{cases}
+~\texttt{AddA } s\\
+~\texttt{AddB } s\\
+~\texttt{Add2 } s\ s\\
+~\texttt{DelA } s\\
+~\texttt{DelB } s\\
+~\texttt{Del2 } s\ s\\
+\end{cases}\]</span></p>
+<p>According to</p>
+<style>
+  .spacer {
+    margin-bottom: 2.5em;
+  }
+</style>
+<p><span class="math display">\[\frac{s_a \notin A ~~~~~~ \exists s_b \in B.(s_a,s_b) \in \mathrm{\bf Jts}}
+{\texttt{AddA }s_a \in \mathrm{\bf Mut}}\]</span></p>
+<div class="spacer">
+
+</div>
+<p><span class="math display">\[\frac{s_b \notin B ~~~~~~ \exists s_a \in A.(s_a,s_b) \in \mathrm{\bf Jts}}
+{\texttt{AddB }s_b \in \mathrm{\bf Mut}}\]</span></p>
+<div class="spacer">
+
+</div>
+<p><span class="math display">\[\frac{\stackrel{\displaystyle s_a \notin A ~~~~~~ s_b \notin B ~~~~~~ (s_a,s_b) \in \mathrm{\bf Jts}\rule[-5pt]{0pt}{0pt}}
+{\nexists s_a' \in A.(s_a',s_b) \in \mathrm{\bf Jts} ~~~~~~
+\nexists s_b' \in A.(s_a,s_b') \in \mathrm{\bf Jts}}}
+{\texttt{Add2 }s_a\ s_b \in \mathrm{\bf Mut}}\]</span></p>
+<div class="spacer">
+
+</div>
+<p><span class="math display">\[\frac{s_a \in A ~~~~~~ \mathrm{\bf Dep}(s_a,B) = \emptyset}
+{\texttt{DelA }s_a \in \mathrm{\bf Mut}}\]</span></p>
+<div class="spacer">
+
+</div>
+<p><span class="math display">\[\frac{s_b \in B ~~~~~~ \mathrm{\bf Dep}(s_b,A) = \emptyset}
+{\texttt{DelB }s_b \in \mathrm{\bf Mut}}\]</span></p>
+<div class="spacer">
+
+</div>
+<p><span class="math display">\[\frac{\stackrel{\displaystyle s_a \in A ~~~~~~ s_b \in B\rule[-5pt]{0pt}{0pt}}
+{s_a \in \mathrm{\bf Dep}(s_b,A) ~~~~~~ s_b \in \mathrm{\bf Dep}(s_a,B)}}
+{\texttt{Del2 }s_a\ s_b \in \mathrm{\bf Mut}}\]</span></p>
+<p>This gives each joint at least one path to inclusion or exclusion.</p>
+<p>We get mutation-level loss as three terms:</p>
 <p><span class="math display">\[\begin{align}
-I^*(m,{\bf n})
-\leq~&amp;~ \underbrace{2\log (m-256)\vphantom{\prod_{\displaystyle i}}}
-	_{\displaystyle m \vphantom{\prod}}
-+ \underbrace{2\log \left(\frac{(m-1)!}{255!}\right)\vphantom{\prod_{\displaystyle i}}}
-	_{\displaystyle\mathrm{Rules} \vphantom{\prod}}
-+ \underbrace{2\log N\vphantom{\prod_{\displaystyle i}}}
-	_{\displaystyle N \vphantom{\prod}}\\[10pt]
-&amp;+ \underbrace{\log {N + m - 1 \choose m - 1} \vphantom{\prod_{\displaystyle i}}}
-	_{\displaystyle \mathrm{\bf n}: n_0,n_1,\ldots,n_{m-1} \vphantom{\prod}}
-+ \underbrace{\log {N \choose n_0,n_1,\ldots,n_{m-1}} \vphantom{\prod_{\displaystyle i}}}
-	_{\displaystyle\mathrm{{\bf s} : String\ order} \vphantom{\prod}},
-\end{align}\]</span></p>
-<p>the <span class="math inline">\(\mathrm{Rules}\)</span> term is replaced with one defining the joint types
-(<span class="math inline">\(\mathrm{Types}\)</span>) and a new term that counts the information required
-to resolve each type back into joints is added (<span class="math inline">\(\mathrm{Resolution}\)</span>).</p>
-<h3 data-number="3.1" id="joint-types-1"><span class="header-section-number">3.1</span> Joint Types</h3>
-<p>For introducing individual joints in the previous logic (one left
-symbol, one right symbol), two indexes, each with information <span class="math inline">\(\log(m)\)</span>,
-were sufficient to specify a construction rule, where <span class="math inline">\(m\)</span> is the number
-of symbols before the introduction.</p>
-<p>Cumulatively for a dictionary of <span class="math inline">\(m\)</span> total symbols, that came out to</p>
-<p><span class="math display">\[\begin{align} I^*_{\bf r}(m)
-&amp;= \log\left(\prod_{i=256}^{m-1} i^2\right)\\[5pt]
-&amp;= \log\left(\left(\frac{(m-1)!}{255!}\right)^2\right)\\[5pt]
-&amp;= 2\log\left(\frac{(m-1)!}{255!}\right),
-\end{align}\]</span></p>
-<p>assuming we start with 256 atomic symbols (a stream of bytes).</p>
-<p>To encode a joint type inductively, each symbol defined so far needs to
-be potentially included or excluded, twice (once for each side), pushing
-the information per introduction from <span class="math inline">\(2\log(m)\)</span> to <span class="math inline">\(2m\)</span>.</p>
-<p>Still assuming 256 starting atomic symbols, we get a total</p>
-<p><span class="math display">\[\begin{align}
-I_{\bf t}(m)
-&amp;= 2 \cdot 256 + 2 \cdot 257 + \ldots + 2 \cdot (m - 1) \\[5pt]
-&amp;= 2 \left( \sum_{i=1}^{m-1}i - \sum_{i=1}^{255}i \right) \\[5pt]
-&amp;= 2 \left( \frac{(m-1)m}{2} - \frac{255 \cdot 256}{2} \right) \\[5pt]
-&amp;= (m-1)m - 255 \cdot 256\\[5pt]
-&amp;= \underbrace{m^2 - m - 65280 \vphantom{\prod}}
-	_{\displaystyle\mathrm{Types} \vphantom{\prod}}
-\end{align}\]</span></p>
-<h3 data-number="3.2" id="resolution"><span class="header-section-number">3.2</span> Resolution</h3>
-<p>Given the final string of symbols, the definition of composite symbols
-is no longer sufficient to expand them back into a string of atoms, as
-symbols that are joint types now refer to sets of unspecified joints.</p>
-<p>For each symbol <span class="math inline">\(t_i\)</span>, its
-<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Variety_(cybernetics)">variety</a>
-is</p>
-<p><span class="math display">\[v_i = V(t_i) = \begin{cases}
-1 &amp; \text{when }t_i\text{ atomic (fully determined)} \\
-|A| \cdot |B| &amp; \text{when }t_i\text{ joint type } A \times B
-\end{cases}
-\]</span></p>
-<p>which, for joint types, is the number of joints under the type, i.e. the
-product of the sizes of its unions.</p>
-<p>For each symbol <span class="math inline">\(t_i\)</span>, a code of length <span class="math display">\[\log v_i\]</span> is required to
-disambiguate each of the joints it is to instantiate into. The number of
-instantiation is <span class="math inline">\(n_i\)</span> at the moment of introduction, but as subsequent
-introductions create chunks out of this symbol, this count <span class="math inline">\(n_i\)</span> goes
-down while the number of joints to disambiguates remain constant, as
-disambiguations have to cascade through all parent definitions. We
-therefore refer to the count at the time of introduction as <span class="math inline">\(k_i\)</span>.</p>
-<p>The sum of the lengths of all those codes is:</p>
-<p><span class="math display">\[I_{\bf r}({\bf k}, {\bf v}) = \underbrace{\sum_i k_i \log v_i}
-_{\displaystyle \mathrm{Resolution} \vphantom{\prod}}\]</span></p>
-<p>and the vector of initial counts <span class="math inline">\(\bf k\)</span> can be reconstructed at
-decode-time given the vector of counts <span class="math inline">\(\bf n\)</span> and the definition of
-the types <span class="math inline">\(\bf t\)</span> by adding the counts of child symbols to their
-parent symbols.</p>
-<p>Together, we have the total length of the encoding:</p>
-<p><span class="math display">\[\begin{align}
-I(m,{\bf n},{\bf k},{\bf v})
-\leq~&amp;~ \underbrace{2\log (m-256)\vphantom{\prod_{\displaystyle i}}}
-	_{\displaystyle m \vphantom{\prod}}
-+ \underbrace{m^2 - m - 65280\vphantom{\prod_{\displaystyle i}}}
-	_{\displaystyle\mathrm{{\bf t} : Types} \vphantom{\prod}}
-+ \underbrace{2\log N\vphantom{\prod_{\displaystyle i}}}
-	_{\displaystyle N \vphantom{\prod}}\\[10pt]
-&amp;+ \underbrace{\log {N + m - 1 \choose m - 1} \vphantom{\prod_{\displaystyle i}}}
-	_{\displaystyle \mathrm{\bf n}: n_0,n_1,\ldots,n_{m-1} \vphantom{\prod}}
-+ \underbrace{\log {N \choose n_0,n_1,\ldots,n_{m-1}} \vphantom{\prod_{\displaystyle i}}}
-	_{\displaystyle\mathrm{{\bf s} : String} \vphantom{\prod}}\\[10pt]
-&amp;+ \underbrace{\sum_i^{m-1} k_i \log v_i \vphantom{\prod_{\displaystyle i}}}
-	_{\displaystyle \mathrm{{\bf r} : Resolution} \vphantom{\prod}}
-\end{align}\]</span></p>
-<p>which by reducing in value through strategic type introduction will
-result in compression.</p>
-<h3 data-number="3.3" id="difference-across-introductions"><span class="header-section-number">3.3</span> Difference Across Introductions</h3>
-<p>To score different type introductions against each other, we formulate
-the difference in information produced by a single introduction.</p>
-<p>First, we ignore the length of the encodings of hyperparameter <span class="math inline">\(m\)</span> and
-<span class="math inline">\(\mathrm{Types}\)</span> definitions which are constant regardless of which new
-joint type is introduced. Similarly, changes in the length of <span class="math inline">\(N\)</span> are
-minimal and occur at intervals of powers of two regardless of the chosen
-type structure so we also ignore it for the scoring of types.</p>
-<p>We are left with generalizing the difference in length of <span class="math inline">\(\bf n\)</span> and
-<span class="math inline">\(\bf s\)</span> from the introduction of a joint</p>
-<p><span class="math display">\[(t_0,t_1) \mapsto t_m\]</span></p>
-<p>from <a href="chunk.html#loss-function">loss</a>:</p>
-<p><span class="math display">\[\begin{align}
-\Delta I^*_{(\mathrm{\bf n},\mathrm{\bf s})}
-&amp;= \log \left(\frac
-	{(N + m - n_m)!}
-	{m\,(N + m - 1)!\,n_m!} \right)\\
-&amp;~~~~~+~ \begin{cases}
-	\log \left(\frac{\displaystyle n_0!}{\displaystyle (n_0 - 2n_m)!} \right)
-	&amp; \text{when } t_0 = t_1 \\
-	\log \left(\frac{\displaystyle n_0!\,n_1!}
-	{\displaystyle (n_0 - n_m)!\,(n_1 - n_m)!} \right)
-	&amp; \text{when } t_0 \neq t_1
+\Delta\mathcal{L}_\mathrm{\bf t}
+&amp;= \mathcal{L}_\mathrm{\bf t}' - \mathcal{L}_\mathrm{\bf t} \\[5pt]
+&amp;= -\log(|A'|!) -\log((m-|A'|)!) \\
+&amp;\rule{11.5pt}{0pt}-\log(|B'|!) -\log((m-|B'|)!)\\
+&amp;\rule{11.5pt}{0pt}+\log(|A|!)  +\log((m-|A|)!) \\
+&amp;\rule{11.5pt}{0pt}+\log(|B|!)  +\log((m-|B|)!)\\[5pt]
+&amp;= \begin{cases}
+\log\!\left(\dfrac{m-|A|}{|A|+1}\right)                   &amp; \text{for }\texttt{AddA} \\
+\log\!\left(\dfrac{m-|B|}{|B|+1}\right)                   &amp; \text{for }\texttt{AddB} \\
+\log\!\left(\dfrac{(m-|A|)(m-|B|)}{(|A|+1)(|B|+1)}\right) &amp; \text{for }\texttt{Add2} \\
+\log\!\left(\dfrac{|A|}{m-|A|+1}\right)                   &amp; \text{for }\texttt{DelA} \\
+\log\!\left(\dfrac{|B|}{m-|B|+1}\right)                   &amp; \text{for }\texttt{DelB} \\
+\log\!\left(\dfrac{|A||B|}{(m-|A|+1)(m-|B|+1)}\right)     &amp; \text{for }\texttt{Del2}
 \end{cases}
 \end{align}\]</span></p>
-<p>to the introduction of a joint type</p>
-<p><span class="math display">\[\forall (a,b)\!:\! A\!\times\! B. (a,b) \mapsto t_m\]</span></p>
-<p>with loss:</p>
-<p><span class="math display">\[\Delta I_{(\mathrm{\bf n},\mathrm{\bf s})} =
-\log \left(\frac
-	{(N + m - n_m)!}
-	{m\,(N + m - 1)!\,n_m!} \right)
-+ \sum_i^{m-1} \log\left(\frac{n_i!}{n_i'!}\right)\]</span></p>
-<p>where <span class="math inline">\(n_i'\)</span> is the updated entry in the counts vector <span class="math inline">\(\bf n\)</span> after the
-type introduction, i.e. with however many times symbol <span class="math inline">\(t_i\)</span> appears as
-either <span class="math inline">\(a\)</span> or <span class="math inline">\(b\)</span> (as <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> may intersect) subtracted from its
-previous count <span class="math inline">\(n_i\)</span>.</p>
-<p>To this we add the difference in length of resolutions, which is only
-the addition of resolutions for <span class="math inline">\(t_m\)</span>:</p>
-<p><span class="math display">\[\begin{align}\Delta I_{\bf r}
-&amp;= \sum_i^m k_i \log v_i - \sum_i^{m-1} k_i \log v_i\\
-&amp;= k_m \log v_m
-\end{align}\]</span></p>
-<p>which, at the time of introduction, is the same as</p>
-<p><span class="math display">\[n_m \log v_m\]</span></p>
-<div id="loss-formula">
-<p>All together, we get:</p>
+<div class="spacer">
+
+</div>
 <p><span class="math display">\[\begin{align}
-\Delta I_{(\mathrm{\bf n},\mathrm{\bf s},\mathrm{\bf r})}
-	&amp;= \Delta I_{(\mathrm{\bf n},\mathrm{\bf s})} + \Delta I_{\bf r} \\[5pt]
-	&amp;= \log \left(\frac
-	{(N + m - n_m)!}
-	{m\,(N + m - 1)!\,n_m!} \right)
-+ \sum_i^{m-1} \log\left(\frac{n_i!}{n_i'!}\right)\\
-&amp;~~~~~+~ n_m \log v_m.
+\Delta\mathcal{L}_\mathrm{\bf n}
+&amp;= \Delta\mathcal{L}_\mathrm{\bf n}' - \Delta\mathcal{L}_\mathrm{\bf n}\\[5pt]
+&amp;= \log\!\left(\frac{(N - n_m' + m + |A'||B'| - 1)!}
+{(N - n_m + m + |A||B| - 1)!}\right)\\
+&amp;~~~~ + \log\!\left(\frac{(m+|A||B|-1)!}
+	{(m+|A'||B'|-1)!}\right)
+\end{align}\]</span></p>
+<div class="spacer">
+
+</div>
+<p><span class="math display">\[\begin{align}
+\Delta\mathcal{L}_\pi
+&amp;= \mathcal{L}_\pi' - \mathcal{L}_\pi \\
+&amp;= \sum_{i=0}^{m-1}\log\!\left(\frac{n_i!}{n_i''!}\right)
+- \sum_{i=0}^{m-1}\log\!\left(\frac{n_i!}{n_i'!}\right)\\
+&amp;= \sum_{i=0}^{m-1}\log\!\left(\frac{n_i!\,n_i'!}{n_i''!\,n_i!}\right)\\
+&amp;= \sum_{i=0}^{m-1}\log\!\left(\frac{n_i'!}{n_i''!}\right).
 \end{align}\]</span></p>
 </div>
-<h3 data-number="3.4" id="difference-across-mutations"><span class="header-section-number">3.4</span> Difference Across Mutations</h3>
-<p>As stated before, instead of evaluating the loss on all possible types,
-we apply mutations to a randomly sampled type, again in a greedy
-manner. For each type, there is a <span class="math inline">\(O(m)\)</span> sized set of valid mutations:
-either adding or removing each symbol in the alphabet to each side’s
-union, unless they would produce isolated vertices, in which case pairs
-are added or removed together.</p>
-<p>We evaluate the difference in code length incurred by each mutation
-individually, computing the difference in the difference in code length
-on the whole serialization.</p>
-<p><span class="math display">\[\begin{align}
-\Delta\Delta I_{(\mathrm{\bf n},\mathrm{\bf s},\mathrm{\bf r})}
-&amp;= \Delta I_{(\mathrm{\bf n},\mathrm{\bf s},\mathrm{\bf r})}'
-	- \Delta I_{(\mathrm{\bf n},\mathrm{\bf s},\mathrm{\bf r})}\\[10pt]
-&amp;= \log \left(\frac{(N + m - n_m')!}{n_m'!} \right)
-+ \sum_i^{m-1} \log\left(\frac{n_i!}{n_i''!}\right)
-+ n_m' \log v_m' \\
-&amp;~~~~~ - \log \left(\frac{(N + m - n_m)!}{n_m!} \right)
-- \sum_i^{m-1} \log\left(\frac{n_i!}{n_i'!}\right)
-- n_m \log v_m\\[10pt]
-&amp;= \log \left(\frac{(N + m - n_m')!\,n_m!}{(N + m - n_m)!\,n_m'!} \right)
-+ \sum_i^{m-1} \log\left(\frac{n_i'!}{n_i''!}\right)\\
-&amp;~~~~~+~ n_m' \log v_m' - n_m \log v_m
-\end{align}\]</span></p>
-<p>where <span class="math inline">\(n_i'\)</span> and <span class="math inline">\(n_i''\)</span> are the updated symbol counts of a symbol <span class="math inline">\(s_i\)</span>
-by the introduction before and after the mutation,
-respectively. Original counts <span class="math inline">\(n_i\)</span> (prior to the type introduction) of
-affected symbols cancel out and so do every count for symbols that don’t
-have their counts affected (<span class="math inline">\(\log\!\frac{n!}{n!} = 0\)</span>).</p>
-<p>With this compact formula, mutations can be incrementally added in a
-greedy fashion until a minimum/maximum is reached (i.e. <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Hill_climbing">hill
-climbing</a>) or, to
-accelerate the process, all mutations with a negative loss can be added
-at once (if we make sure to enumerate a set of entirely independent
-mutations) and advance the state of the type to be introduced in
-alternating phases of evaluation and selection
-(i.e. <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Expectation%E2%80%93maximization_algorithm">expectation-maximization</a>)
-until the minimum is reached.</p>
   </section>
   <footer>
     <a href="./">Return</a>

@@ -261,10 +261,17 @@ html.dark-mode body {
 }
 
 .table-wrap table {
+    width: auto;
+    table-layout: auto;
+    margin: auto;
     border-collapse: collapse;
     font-size: calc(var(--font-size-base) * 0.95);
     font-variant-numeric: tabular-nums;
     background: var(--table-body-bg);
+}
+
+.table-wrap col {
+  width: auto !important; /* overrides pandoc's inline width */
 }
 
 .table-wrap th,
