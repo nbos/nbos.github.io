@@ -43,11 +43,17 @@ plt.axhline(y=1, color='black', linewidth=0.8, linestyle='--')
 plt.gca().set_yticks([1.0])
 plt.gca().set_yticklabels(['$n$'], fontsize=13)
 
-# X-axis: 11 ticks from 0 to 1 in steps of 0.1
-plt.gca().set_xticks(np.linspace(0, 1, 11))
+# plt.gca().set_xticks(np.linspace(0, 1, 11))
+tick_positions = np.linspace(0, 2, 11)
+tick_labels = [f'${round(t, 1)}n$' for t in tick_positions]
+tick_labels[0] = '$0$'
+tick_labels[-6] = '$n$'
 
-plt.xlabel('Ratio chosen', fontsize=20)
-plt.ylabel('bits', fontsize=20)
+plt.gca().set_xticks(tick_positions)
+plt.gca().set_xticklabels(tick_labels, fontsize=13)
+
+plt.xlabel('Size of chosen subset', fontsize=20)
+plt.ylabel('Length (bits)', fontsize=20)
 plt.xlim(0, 1)
 plt.ylim(0, None)
 plt.tick_params(axis='x', labelsize=16)
@@ -57,8 +63,8 @@ plt.legend(
     loc='lower center',
     ncol=1,
     fontsize=16,
-    title='Set size',
-    title_fontsize=18,
+    title='Permutation\ncode length for',
+    title_fontsize=16,
     frameon=True
 )
 plt.tight_layout()

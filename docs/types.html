@@ -491,22 +491,29 @@ joint type introduction, meaning we look at the delta</p>
 introduction improves the model.</p>
 <p>For a simpler function to evaluate a type candidate <span class="math inline">\(A \times B\)</span>, we can
 drop the terms constant given <span class="math inline">\(N\)</span> and <span class="math inline">\(m\)</span>:</p>
+<p><span class="math display">\[\Delta I(\mathrm{\bf t},\mathrm{\bf n},\pi) = \mathcal{L}(A,B,\mathrm{\bf n}) + C(N,m)\]</span></p>
 <p><span class="math display">\[\boxed{~\rule[-43pt]{0pt}{92pt}\begin{align}
-\mathcal{L}(A,B)
+\mathcal{L}(A,B,\mathrm{\bf n})
 &amp;= -\log(|A|!) -\log((m-|A|)!) \\
 &amp;\rule{11.5pt}{0pt}-\log(|B|!)  -\log((m-|B|)!)\\
 &amp;\rule{11.5pt}{0pt}+ \log\!\left(\frac{(N - n_m + m + |A||B| - 1)!}{\rule{46.5pt}{0pt}(m+|A||B|-1)!}\right)\\
 &amp;\rule{11.5pt}{0pt}+ \sum_{i=0}^{m-1}\log\!\left(\frac{n_i!}{n_i'!}\right)
 \end{align}~}\]</span></p>
+<p><span class="math display">\[\begin{align}\mathrm{where} ~~~~ C(N,m)
+&amp;= 2\log m + 2\log (m!) \\
+&amp;~~~~+ \log\!\left(\frac{~~~~~~~~(m-1)!}{(N+m-1)!}\right)\\[5pt]
+&amp;= 4\log m + 3\log ((m-1)!)\\
+&amp;~~~~- \log((N+m-1)!)
+\end{align}\]</span></p>
 <p>By component, we have a loss on the encoding of the type, a function of
 the sizes of unions <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>:</p>
 <p><span class="math display">\[\begin{align}
-\mathcal{L}_\mathrm{\bf t}(|A|,|B|) &amp;= -\log(|A|!) -\log((m-|A|)!) \\
+\mathcal{L}_\mathrm{\bf t}(A,B,m) &amp;= -\log(|A|!) -\log((m-|A|)!) \\
 &amp;\rule{11.5pt}{0pt}-\log(|B|!)  -\log((m-|B|)!),
 \end{align}\]</span></p>
 <p>a loss on the encoding of the count vector, a function of the size the
 unions and the number of joints <span class="math inline">\(n_m\)</span> under the type <span class="math inline">\(A \times B\)</span>:</p>
-<p><span class="math display">\[\mathcal{L}_\mathrm{\bf n}(|A|,|B|,n_m)
+<p><span class="math display">\[\mathcal{L}_\mathrm{\bf n}(A,B,\mathrm{\bf n})
 = \log\!\left(\frac{(N - n_m + m + |A||B| - 1)!}
 	               {\rule{46.5pt}{0pt}(m+|A||B|-1)!}\right),\]</span></p>
 <p>and a loss on the encoding of the multiset permutation, a function of

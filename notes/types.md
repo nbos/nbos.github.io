@@ -422,26 +422,35 @@ introduction improves the model.
 For a simpler function to evaluate a type candidate $A \times B$, we can
 drop the terms constant given $N$ and $m$:
 
+$$\Delta I(\mathrm{\bf t},\mathrm{\bf n},\pi) = \mathcal{L}(A,B,\mathrm{\bf n}) + C(N,m)$$
+
 $$\boxed{~\rule[-43pt]{0pt}{92pt}\begin{align}
-\mathcal{L}(A,B)
+\mathcal{L}(A,B,\mathrm{\bf n})
 &= -\log(|A|!) -\log((m-|A|)!) \\
 &\rule{11.5pt}{0pt}-\log(|B|!)  -\log((m-|B|)!)\\
 &\rule{11.5pt}{0pt}+ \log\!\left(\frac{(N - n_m + m + |A||B| - 1)!}{\rule{46.5pt}{0pt}(m+|A||B|-1)!}\right)\\
 &\rule{11.5pt}{0pt}+ \sum_{i=0}^{m-1}\log\!\left(\frac{n_i!}{n_i'!}\right)
 \end{align}~}$$
 
+$$\begin{align}\mathrm{where} ~~~~ C(N,m)
+&= 2\log m + 2\log (m!) \\
+&~~~~+ \log\!\left(\frac{~~~~~~~~(m-1)!}{(N+m-1)!}\right)\\[5pt]
+&= 4\log m + 3\log ((m-1)!)\\
+&~~~~- \log((N+m-1)!)
+\end{align}$$
+
 By component, we have a loss on the encoding of the type, a function of
 the sizes of unions $A$ and $B$:
 
 $$\begin{align}
-\mathcal{L}_\mathrm{\bf t}(|A|,|B|) &= -\log(|A|!) -\log((m-|A|)!) \\
+\mathcal{L}_\mathrm{\bf t}(A,B,m) &= -\log(|A|!) -\log((m-|A|)!) \\
 &\rule{11.5pt}{0pt}-\log(|B|!)  -\log((m-|B|)!),
 \end{align}$$
 
 a loss on the encoding of the count vector, a function of the size the
 unions and the number of joints $n_m$ under the type $A \times B$:
 
-$$\mathcal{L}_\mathrm{\bf n}(|A|,|B|,n_m)
+$$\mathcal{L}_\mathrm{\bf n}(A,B,\mathrm{\bf n})
 = \log\!\left(\frac{(N - n_m + m + |A||B| - 1)!}
 	               {\rule{46.5pt}{0pt}(m+|A||B|-1)!}\right),$$
 
